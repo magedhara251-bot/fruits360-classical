@@ -1,0 +1,11 @@
+{
+  "root": "C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\kaggle-fruits-50",
+  "class_count": 50,
+  "training_images": 29126,
+  "test_images": 9702,
+  "training_min_per_class": 300,
+  "training_max_per_class": 928,
+  "training_imbalance_ratio": 3.0933333333333333,
+  "test_pixels_read_during_inspection": false,
+  "structure": "Training/<class>/*.{jpg,png}; Test/<class>/*.{jpg,png}"
+}

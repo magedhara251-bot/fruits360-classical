@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "javascript_errors": [],
+  "checks": [
+    "Supported gallery search displays both Mango classes with real samples",
+    "Actual uploaded fixture displays original and segmented input side by side",
+    "Segmentation toggle and predictions complete"
+  ],
+  "fixture_note": "The preview is a software fixture derived from a Training sample, not a real phone holdout or a performance claim."
+}

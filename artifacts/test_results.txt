@@ -1,0 +1,27 @@
+test_all_model_choices_render (test_dashboard.DashboardTests.test_all_model_choices_render) ... 2026-12-04 22:53:27.588 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_batch_upload_and_corrupt_image (test_dashboard.DashboardTests.test_batch_upload_and_corrupt_image) ... 2026-12-04 22:53:34.105 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_supported_fruits_gallery_has_every_saved_class (test_dashboard.DashboardTests.test_supported_fruits_gallery_has_every_saved_class) ... 2026-12-04 22:53:35.562 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_crops_pads_square_and_whitens_background (test_preprocess.PreprocessingTests.test_crops_pads_square_and_whitens_background) ... ok
+test_off_preserves_original_and_feature_values (test_preprocess.PreprocessingTests.test_off_preserves_original_and_feature_values) ... ok
+test_uniform_and_tiny_inputs_fall_back_safely (test_preprocess.PreprocessingTests.test_uniform_and_tiny_inputs_fall_back_safely) ... ok
+test_upload_inference_uses_the_unchanged_descriptor (test_preprocess.PreprocessingTests.test_upload_inference_uses_the_unchanged_descriptor) ... ok
+test_batch_corrupt_upload_isolated (test_project.ArtifactTests.test_batch_corrupt_upload_isolated) ... ok
+test_failed_retrain_preserves_model_and_releases_lock (test_project.ArtifactTests.test_failed_retrain_preserves_model_and_releases_lock) ... ok
+test_final_training_size_and_class_list (test_project.ArtifactTests.test_final_training_size_and_class_list) ... ok
+test_phone_scoring_is_separate_and_lists_observed_labels (test_project.ArtifactTests.test_phone_scoring_is_separate_and_lists_observed_labels) ... ok
+test_relocated_training_references_use_saved_previews (test_project.ArtifactTests.test_relocated_training_references_use_saved_previews) ... ok
+test_saved_internal_split_has_no_group_or_exact_overlap (test_project.ArtifactTests.test_saved_internal_split_has_no_group_or_exact_overlap) ... ok
+test_corrupt_file_rejected (test_project.FeatureTests.test_corrupt_file_rejected) ... ok
+test_scaler_is_fit_on_training_only (test_project.FeatureTests.test_scaler_is_fit_on_training_only) ... ok
+test_training_and_upload_descriptor_parity (test_project.FeatureTests.test_training_and_upload_descriptor_parity) ... ok
+test_duplicate_requires_color_and_hash_agreement (test_project.SplitTests.test_duplicate_requires_color_and_hash_agreement) ... ok
+test_holdout_copies_and_nested_folders_rejected (test_project.SplitTests.test_holdout_copies_and_nested_folders_rejected) ... ok
+test_visual_and_temporal_overlaps_are_purged (test_project.SplitTests.test_visual_and_temporal_overlaps_are_purged) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 10.015s
+
+OK

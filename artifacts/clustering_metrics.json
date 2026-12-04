@@ -1,0 +1,9 @@
+{
+  "adjusted_rand_index": 0.39881425583428454,
+  "silhouette": 0.22891020774841309,
+  "silhouette_sample_size": 2500,
+  "observed_clusters": 50,
+  "fit_seconds": 3.1081314999610186,
+  "requested_clusters": 50,
+  "interpretation": "Cluster IDs are arbitrary; ARI compares partitions without relabeling. K equals the configured class count, not a tuned Test optimum."
+}

@@ -17,6 +17,8 @@ python -m streamlit run app.py
 
 Open the local address printed by Streamlit, normally `http://localhost:8501`. On macOS/Linux, activate with `source .venv/bin/activate`. Python 3.13 is the tested version. Dependency versions are pinned because saved sklearn/joblib estimators should be loaded with their training environment.
 
+The **complete ZIP/local project includes saved models, full screenshots and `.npy` caches**, so predictions work immediately after installing dependencies. The **GitHub source edition** includes the full Python code, selected classes and small results files; network upload limits prevented publishing the large generated artifacts. From a GitHub clone, run the download and training commands below before predictions or retraining. Those commands regenerate models, plots and feature caches. Cache/model-dependent tests are skipped until their inputs exist. The dashboard gives these setup instructions when model artifacts are absent.
+
 ## Dataset inspection and source provenance
 
 The Kaggle archive includes several different datasets. This project uses only:
@@ -121,6 +123,14 @@ KNN and Random Forest are flagged **overfitting** because Train minus validation
 
 The dashboard has a wide layout, model selection in the sidebar, image preview beside the prediction, top-three probability bars, colored metric cards, and **Prediction / Model Comparison / Clustering** tabs. It supports batch uploads and individual corrupt-file errors. CSV downloads are available for predictions and the comparison; the run summary downloads as JSON.
 
+Expand **Supported fruits (50)** in the sidebar to see the exact selected labels and one real Training reference for every class. Search by fruit name, or download the class names as text. These reference images are also saved inside the model bundle, so the gallery works without the raw dataset.
+
+### Optional preprocessing for uploads
+
+After uploading photos, turn on **Isolate fruit before prediction** to apply classical OpenCV foreground segmentation. The fixed algorithm estimates the border background color in Lab space, seeds GrabCut with foreground/background candidates (or a rectangle fallback), keeps one prominent component, crops its bounding box, paints the background white, and centers the crop in a square with a small margin. Detection runs at up to 512 pixels per side for predictable cost. It then calls the **same unchanged `features.describe` function and saved classification/clustering pipelines** used elsewhere. No pretrained detector is involved, and Training/official Test images are not reprocessed.
+
+The original upload and model-input preview are displayed side by side. The toggle defaults to off and applies to each valid image in a batch. Uniform, tiny or unreliable masks fall back to the original, with the status shown in the UI and prediction CSV. This finds a foreground object rather than understanding fruit semantics: clutter, multiple objects, fruit touching the border, or similar foreground/background colors can produce a bad crop. Always inspect the preview. The algorithm is based on [OpenCV's official GrabCut documentation](https://docs.opencv.org/4.x/d8/d83/tutorial_py_grabcut.html).
+
 Original extras include:
 
 - **Feature-family permutation importance:** jointly shuffle a whole descriptor block on held-out validation and measure macro F1 lost. The dashboard also displays a real training reference for the predicted class. Global importance is not presented as a per-image causal explanation.
@@ -148,6 +158,8 @@ python score_phone.py --folder "D:\my_phone_fruit_holdout"
 ```
 
 The dashboard displays this score separately. The report gives image count and classes present. Macro metrics are calculated over the observed holdout labels; a second set over all project classes is also recorded, so missing classes are explicit. The phone score is never used by automatic model selection.
+
+`score_phone.py` evaluates **the same frozen model on the same readable phone photos twice**, with upload preprocessing off and on. It writes paired predictions, per-mode metrics and segmentation-fallback counts to `artifacts/phone_holdout_current_preprocessing_comparison.csv` and JSON. The dashboard displays both rows under **Model Comparison → Data & phone holdout**. With the current empty phone folder, both modes correctly show **0 images / not provided**. No accuracy improvement is claimed without actual phone photos. The segmentation thresholds are fixed engineering choices, not tuned using this holdout.
 
 ## Retrain the best model
 
@@ -180,6 +192,7 @@ For a manual rollback, stop active dashboard/retrain processes, copy the desired
 | `evaluate.py` | Metrics, confusion plots, curves, importance and HTML report |
 | `train.py` | Complete baseline experiment and model persistence |
 | `inference.py` | Batch prediction and corrupt-upload isolation |
+| `preprocess.py` | Optional upload/external-photo GrabCut, crop, white background and square padding |
 | `app.py` | Streamlit dashboard |
 | `retrain.py` | Fixed-setting retraining, checks and backed-up deployment |
 | `score_phone.py` | Independent phone-photo evaluation |
@@ -191,7 +204,7 @@ For a manual rollback, stop active dashboard/retrain processes, copy the desired
 
 Raw caches contain features, thumbnails and hashes as **`.npy`** arrays, with CSV manifests and a fingerprint based on feature version, file paths, sizes and modification times. `FEATURE_VERSION` must change if the descriptor definition changes. The distributed `artifacts/final_features.npy`, `final_thumbnails.npy`, `final_hashes.npy` and final manifest support retraining even without the original raw Training directory. Saved preview images support a relocated dashboard. Reproducing official Test monitoring on another machine requires running the dataset/training commands with valid local paths.
 
-The completed checks comprise **14 passing unittest checks**, a headless Edge browser check of all three tabs and actual mixed-validity batch upload, a Streamlit health check, and the isolated real retrain transaction. Browser check evidence is in `artifacts/browser_check.json`. Run the unittest command above to repeat the portable checks, including failed-retrain recovery, reference-image portability and isolated phone-scoring fixtures. Optional full harnesses:
+The completed checks comprise **19 unittest checks**, a headless Edge browser check of all three tabs and actual mixed-validity batch upload, a Streamlit health check, and the isolated real retrain transaction. Tests include all 50 sidebar samples/search, upload-toggle rendering, segmentation geometry/fallbacks, exact feature reuse, failed-retrain recovery, reference-image portability and isolated phone-scoring fixtures. Browser check evidence is in `artifacts/browser_check.json`. Optional full harnesses:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
@@ -205,12 +218,11 @@ Use a fresh scratch folder for each full retrain check. On a system with Chrome,
 
 ## Screenshots
 
-Actual screenshots from the running dashboard:
+Compact preview of the running dashboard:
 
-![Prediction with image, metrics and top-three probabilities](screenshots/prediction.png)
-![Model comparison dashboard](screenshots/comparison.png)
-![Clustering dashboard](screenshots/clustering.png)
-![Batch upload with a corrupt-file warning](screenshots/batch_upload.png)
+![Original upload and classical segmentation preview](screenshots/github_preview.png)
+
+The complete ZIP includes full-resolution `prediction.png`, `comparison.png`, `clustering.png`, `batch_upload.png`, `supported_fruits.png` and `segmented_upload.png` under `screenshots/`. Regenerate them locally using the browser QA harnesses after fitting the models.
 
 <!-- Optional presentation placeholder: add screenshots/phone_holdout.png after adding your own phone photos. -->
 <!-- Optional presentation placeholder: add screenshots/retrain_updated.png after your own labeled-image retraining run. -->

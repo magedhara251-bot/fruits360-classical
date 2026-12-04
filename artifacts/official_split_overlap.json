@@ -1,0 +1,6 @@
+{
+  "test_rows_with_exact_training_bytes": 0,
+  "test_rows_with_measured_near_training_match": 6638,
+  "action": "Reported only after model freeze; official Test kept intact; no retuning.",
+  "interpretation": "Official Test may share capture sequences. These scores are not evidence of unseen-specimen generalization."
+}

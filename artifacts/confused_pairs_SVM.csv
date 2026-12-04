@@ -1,0 +1,8 @@
+true_class,predicted_class,count
+Cherry 2,Cherry 4,38
+Cherry 4,Cherry 2,17
+Apple Golden 3,Apple Granny Smith 1,9
+Strawberry 1,Pear 12,3
+Apple Granny Smith 1,Pear 1,1
+Pear 10,Pear 11,1
+Pear 11,Pear 10,1

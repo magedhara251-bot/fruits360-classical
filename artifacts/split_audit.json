@@ -1,0 +1,113 @@
+{
+  "held_out_validation": {
+    "before": 5995,
+    "after": 5278,
+    "validation": 1505,
+    "exact_duplicate_rows": 0,
+    "temporal_rows": 604,
+    "additional_visual_rows": 113,
+    "group_overlap": 0,
+    "remaining_exact_overlap": 0,
+    "remaining_measured_near_overlap": 0,
+    "embargo_frame_indices": 12,
+    "visual_rmse": 0.025,
+    "dhash_bits": 4,
+    "visual_scope": "same class; exact duplicates checked across all classes"
+  },
+  "tuning_cv": [
+    {
+      "before": 3520,
+      "after": 2945,
+      "validation": 1758,
+      "exact_duplicate_rows": 0,
+      "temporal_rows": 529,
+      "additional_visual_rows": 46,
+      "group_overlap": 0,
+      "remaining_exact_overlap": 0,
+      "remaining_measured_near_overlap": 0,
+      "embargo_frame_indices": 12,
+      "visual_rmse": 0.025,
+      "dhash_bits": 4,
+      "visual_scope": "same class; exact duplicates checked across all classes"
+    },
+    {
+      "before": 3516,
+      "after": 2923,
+      "validation": 1762,
+      "exact_duplicate_rows": 0,
+      "temporal_rows": 528,
+      "additional_visual_rows": 65,
+      "group_overlap": 0,
+      "remaining_exact_overlap": 0,
+      "remaining_measured_near_overlap": 0,
+      "embargo_frame_indices": 12,
+      "visual_rmse": 0.025,
+      "dhash_bits": 4,
+      "visual_scope": "same class; exact duplicates checked across all classes"
+    },
+    {
+      "before": 3520,
+      "after": 2928,
+      "validation": 1758,
+      "exact_duplicate_rows": 0,
+      "temporal_rows": 529,
+      "additional_visual_rows": 63,
+      "group_overlap": 0,
+      "remaining_exact_overlap": 0,
+      "remaining_measured_near_overlap": 0,
+      "embargo_frame_indices": 12,
+      "visual_rmse": 0.025,
+      "dhash_bits": 4,
+      "visual_scope": "same class; exact duplicates checked across all classes"
+    }
+  ],
+  "final_calibration_cv": [
+    {
+      "before": 13200,
+      "after": 10139,
+      "validation": 6640,
+      "exact_duplicate_rows": 0,
+      "temporal_rows": 2692,
+      "additional_visual_rows": 369,
+      "group_overlap": 0,
+      "remaining_exact_overlap": 0,
+      "remaining_measured_near_overlap": 0,
+      "embargo_frame_indices": 12,
+      "visual_rmse": 0.025,
+      "dhash_bits": 4,
+      "visual_scope": "same class; exact duplicates checked across all classes"
+    },
+    {
+      "before": 13237,
+      "after": 10111,
+      "validation": 6603,
+      "exact_duplicate_rows": 0,
+      "temporal_rows": 2699,
+      "additional_visual_rows": 427,
+      "group_overlap": 0,
+      "remaining_exact_overlap": 0,
+      "remaining_measured_near_overlap": 0,
+      "embargo_frame_indices": 12,
+      "visual_rmse": 0.025,
+      "dhash_bits": 4,
+      "visual_scope": "same class; exact duplicates checked across all classes"
+    },
+    {
+      "before": 13243,
+      "after": 10120,
+      "validation": 6597,
+      "exact_duplicate_rows": 0,
+      "temporal_rows": 2693,
+      "additional_visual_rows": 430,
+      "group_overlap": 0,
+      "remaining_exact_overlap": 0,
+      "remaining_measured_near_overlap": 0,
+      "embargo_frame_indices": 12,
+      "visual_rmse": 0.025,
+      "dhash_bits": 4,
+      "visual_scope": "same class; exact duplicates checked across all classes"
+    }
+  ],
+  "seed": 42,
+  "limitation": "Temporal blocks and defined visual duplicate checks are proxies; no specimen IDs are available."
+}

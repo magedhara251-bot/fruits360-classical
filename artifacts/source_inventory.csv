@@ -1,0 +1,557 @@
+split,class,images
+Test,Almonds 1,77
+Test,Apple 10,231
+Test,Apple 11,142
+Test,Apple 12,154
+Test,Apple 13,235
+Test,Apple 14,154
+Test,Apple 17,201
+Test,Apple 18,240
+Test,Apple 19,241
+Test,Apple 20,234
+Test,Apple 21,162
+Test,Apple 22,231
+Test,Apple 23,156
+Test,Apple 5,146
+Test,Apple 6,157
+Test,Apple 7,229
+Test,Apple 8,228
+Test,Apple 9,231
+Test,Apple Braeburn 1,164
+Test,Apple Crimson Snow 1,148
+Test,Apple Golden 1,160
+Test,Apple Golden 2,164
+Test,Apple Golden 3,161
+Test,Apple Granny Smith 1,164
+Test,Apple Pink Lady 1,152
+Test,Apple Red 1,164
+Test,Apple Red 2,164
+Test,Apple Red 3,144
+Test,Apple Red Delicious 1,166
+Test,Apple Red Yellow 1,164
+Test,Apple Red Yellow 2,219
+Test,Apricot 1,164
+Test,Avocado 1,143
+Test,Avocado 2,166
+Test,Avocado Black 1,231
+Test,Avocado Black 2,246
+Test,Avocado Green 1,231
+Test,Banana 1,166
+Test,Banana 2,74
+Test,Banana 3,77
+Test,Banana 4,84
+Test,Banana Lady Finger 1,152
+Test,Banana Red 1,166
+Test,Bean pod 1,77
+Test,Beetroot 1,150
+Test,Blackberry 1,150
+Test,Blackberry 2,75
+Test,Blackberry 3,150
+Test,Blackberry 4,145
+Test,Blackberry 5,225
+Test,Blueberry 1,154
+Test,Cabbage red 1,49
+Test,Cabbage white 1,47
+Test,Cactus fruit 1,166
+Test,Cactus fruit green 1,231
+Test,Cactus fruit red 1,237
+Test,Caju seed 1,75
+Test,Cantaloupe 1,164
+Test,Cantaloupe 2,164
+Test,Cantaloupe 3,156
+Test,Carambola 1,166
+Test,Carambola 2,156
+Test,Carambola 3,320
+Test,Carrot 1,50
+Test,Cauliflower 1,234
+Test,Celery 1,242
+Test,Cherimoya 1,320
+Test,Cherry 1,164
+Test,Cherry 2,246
+Test,Cherry 3,231
+Test,Cherry 4,231
+Test,Cherry 5,228
+Test,Cherry Rainier 1,246
+Test,Cherry Rainier 2,231
+Test,Cherry Rainier 3,228
+Test,Cherry Sour 1,150
+Test,Cherry Wax 1,225
+Test,Cherry Wax 2,76
+Test,Cherry Wax Black 1,164
+Test,Cherry Wax Red 1,164
+Test,Cherry Wax Red 2,150
+Test,Cherry Wax Red 3,150
+Test,Cherry Wax Yellow 1,164
+Test,Chestnut 1,153
+Test,Clementine 1,166
+Test,Cocos 1,166
+Test,Corn 1,150
+Test,Corn Husk 1,154
+Test,Cucumber 1,50
+Test,Cucumber 10,240
+Test,Cucumber 11,232
+Test,Cucumber 12,130
+Test,Cucumber 13,156
+Test,Cucumber 3,157
+Test,Cucumber 4,76
+Test,Cucumber 5,234
+Test,Cucumber 6,325
+Test,Cucumber 7,234
+Test,Cucumber 8,231
+Test,Cucumber 9,232
+Test,Dates 1,166
+Test,Dates 2,319
+Test,Eggplant 1,156
+Test,Eggplant long 1,80
+Test,Fig 1,234
+Test,Ginger 1,99
+Test,Ginger 2,144
+Test,Gooseberry 1,154
+Test,Granadilla 1,166
+Test,Grape 1,155
+Test,Grape Blue 1,328
+Test,Grape Pink 1,164
+Test,Grape White 1,166
+Test,Grape White 2,166
+Test,Grape White 3,164
+Test,Grape White 4,158
+Test,Grape pink 2,237
+Test,Grapefruit Pink 1,166
+Test,Grapefruit White 1,164
+Test,Guava 1,166
+Test,Hazelnut 1,157
+Test,Huckleberry 1,166
+Test,Kaki 1,166
+Test,Kiwi 1,156
+Test,Kiwi 2,228
+Test,Kiwi 3,154
+Test,Kohlrabi 1,157
+Test,Kumquats 1,166
+Test,Lemon 1,164
+Test,Lemon Meyer 1,166
+Test,Limes 1,166
+Test,Lychee 1,166
+Test,Mandarine 1,166
+Test,Mango 1,166
+Test,Mango Red 1,142
+Test,Mangostan 1,102
+Test,Maracuja 1,166
+Test,Melon Piel de Sapo 1,246
+Test,Mulberry 1,164
+Test,Mushroom champignon 1,237
+Test,Mushroom champignon 2,235
+Test,Mushroom champignon 3,242
+Test,Mushroom champignon 4,234
+Test,Mushroom champignon 5,234
+Test,Nectarine 1,164
+Test,Nectarine Flat 1,160
+Test,Nectarine Flat 2,153
+Test,Nut 1,80
+Test,Nut 2,79
+Test,Nut 3,79
+Test,Nut 4,79
+Test,Nut 5,80
+Test,Nut Forest 1,218
+Test,Nut Pecan 1,178
+Test,Onion 2,255
+Test,Onion Red 1,150
+Test,Onion Red 2,237
+Test,Onion Red 3,155
+Test,Onion White 1,146
+Test,Onion White 2,102
+Test,Orange 1,160
+Test,Orange 2,231
+Test,Orange 3,237
+Test,Orange 5,236
+Test,Orange peeled 1,158
+Test,Papaya 1,164
+Test,Papaya 2,240
+Test,Passion Fruit 1,166
+Test,Peach 1,164
+Test,Peach 2,246
+Test,Peach 3,306
+Test,Peach 4,240
+Test,Peach 5,240
+Test,Peach 6,237
+Test,Peach Flat 1,164
+Test,Peanut shell 1x 1,52
+Test,Peanut shell 2x 1,185
+Test,Peanut shell 3x 1,112
+Test,Pear 1,164
+Test,Pear 10,231
+Test,Pear 11,231
+Test,Pear 12,156
+Test,Pear 13,240
+Test,Pear 14,228
+Test,Pear 2,232
+Test,Pear 3,149
+Test,Pear 5,233
+Test,Pear 6,233
+Test,Pear 7,235
+Test,Pear 8,231
+Test,Pear 9,308
+Test,Pear Abate 1,166
+Test,Pear Forelle 1,234
+Test,Pear Kaiser 1,102
+Test,Pear Monster 1,166
+Test,Pear Red 1,222
+Test,Pear Stone 1,237
+Test,Pear Williams 1,166
+Test,Pepino 1,166
+Test,Pepper 1,228
+Test,Pepper 2,158
+Test,Pepper Green 1,148
+Test,Pepper Orange 1,234
+Test,Pepper Orange 2,235
+Test,Pepper Red 1,222
+Test,Pepper Red 2,77
+Test,Pepper Red 3,156
+Test,Pepper Red 4,158
+Test,Pepper Red 5,236
+Test,Pepper Yellow 1,222
+Test,Physalis 1,164
+Test,Physalis with Husk 1,164
+Test,Physalis with husk 2,240
+Test,Physalis with husk 3,240
+Test,Pineapple 1,166
+Test,Pineapple Mini 1,163
+Test,Pistachio 1,231
+Test,Pitahaya Red 1,166
+Test,Pitahaya red 2,235
+Test,Pitahaya red 3,232
+Test,Plum 1,151
+Test,Plum 2,142
+Test,Plum 3,304
+Test,Plum 4,231
+Test,Plum 5,225
+Test,Pomegranate 1,164
+Test,Pomelo Sweetie 1,153
+Test,Potato Red 1,150
+Test,Potato Red 2,151
+Test,Potato Sweet 1,150
+Test,Potato White 1,150
+Test,Quince 1,166
+Test,Quince 2,240
+Test,Quince 3,242
+Test,Quince 4,249
+Test,Rambutan 1,164
+Test,Raspberry 1,166
+Test,Raspberry 2,145
+Test,Raspberry 3,147
+Test,Raspberry 4,150
+Test,Raspberry 5,75
+Test,Raspberry 6,150
+Test,Redcurrant 1,164
+Test,Redcurrant 2,154
+Test,Salak 1,162
+Test,Strawberry 1,164
+Test,Strawberry 2,88
+Test,Strawberry 3,227
+Test,Strawberry Wedge 1,246
+Test,Tamarillo 1,166
+Test,Tangelo 1,166
+Test,Tomato 1,246
+Test,Tomato 10,228
+Test,Tomato 11,158
+Test,Tomato 2,225
+Test,Tomato 3,246
+Test,Tomato 4,160
+Test,Tomato 5,222
+Test,Tomato 7,231
+Test,Tomato 8,239
+Test,Tomato 9,239
+Test,Tomato Cherry Maroon 1,100
+Test,Tomato Cherry Orange 1,100
+Test,Tomato Cherry Red 1,164
+Test,Tomato Cherry Red 2,100
+Test,Tomato Cherry Yellow 1,100
+Test,Tomato Heart 1,228
+Test,Tomato Maroon 1,127
+Test,Tomato Maroon 2,147
+Test,Tomato Yellow 1,153
+Test,Walnut 1,249
+Test,Watermelon 1,157
+Test,Zucchini 1,80
+Test,Zucchini Green 1,47
+Test,Zucchini dark 1,127
+Test,garlic bulb 1,160
+Test,grape pink 3,158
+Test,orange 4,316
+Training,Almonds 1,232
+Training,Apple 10,699
+Training,Apple 11,430
+Training,Apple 12,466
+Training,Apple 13,699
+Training,Apple 14,466
+Training,Apple 17,610
+Training,Apple 18,724
+Training,Apple 19,729
+Training,Apple 20,702
+Training,Apple 21,488
+Training,Apple 22,696
+Training,Apple 23,470
+Training,Apple 5,440
+Training,Apple 6,473
+Training,Apple 7,694
+Training,Apple 8,687
+Training,Apple 9,694
+Training,Apple Braeburn 1,492
+Training,Apple Crimson Snow 1,444
+Training,Apple Golden 1,480
+Training,Apple Golden 2,492
+Training,Apple Golden 3,481
+Training,Apple Granny Smith 1,492
+Training,Apple Pink Lady 1,456
+Training,Apple Red 1,492
+Training,Apple Red 2,492
+Training,Apple Red 3,429
+Training,Apple Red Delicious 1,490
+Training,Apple Red Yellow 1,492
+Training,Apple Red Yellow 2,672
+Training,Apricot 1,492
+Training,Avocado 1,427
+Training,Avocado 2,491
+Training,Avocado Black 1,702
+Training,Avocado Black 2,738
+Training,Avocado Green 1,702
+Training,Banana 1,490
+Training,Banana 2,224
+Training,Banana 3,233
+Training,Banana 4,254
+Training,Banana Lady Finger 1,450
+Training,Banana Red 1,490
+Training,Bean pod 1,233
+Training,Beetroot 1,450
+Training,BlackBerry 4,439
+Training,Blackberry 1,450
+Training,Blackberry 2,225
+Training,Blackberry 3,450
+Training,Blackberry 5,675
+Training,Blueberry 1,462
+Training,Cabbage red 1,149
+Training,Cabbage white 1,144
+Training,Cactus fruit 1,490
+Training,Cactus fruit green 1,699
+Training,Cactus fruit red 1,712
+Training,Caju seed 1,226
+Training,Cantaloupe 1,492
+Training,Cantaloupe 2,492
+Training,Cantaloupe 3,470
+Training,Carambola 1,490
+Training,Carambola 2,473
+Training,Carambola 3,960
+Training,Carrot 1,151
+Training,Cauliflower 1,702
+Training,Celery 1,728
+Training,Cherimoya 1,972
+Training,Cherry 1,492
+Training,Cherry 2,738
+Training,Cherry 3,699
+Training,Cherry 4,699
+Training,Cherry 5,693
+Training,Cherry Rainier 1,738
+Training,Cherry Rainier 2,696
+Training,Cherry Rainier 3,686
+Training,Cherry Sour 1,456
+Training,Cherry Wax 1,675
+Training,Cherry Wax 2,228
+Training,Cherry Wax Black 1,492
+Training,Cherry Wax Red 1,492
+Training,Cherry Wax Red 2,452
+Training,Cherry Wax Red 3,454
+Training,Cherry Wax Yellow 1,492
+Training,Chestnut 1,450
+Training,Clementine 1,490
+Training,Cocos 1,490
+Training,Corn 1,450
+Training,Corn Husk 1,462
+Training,Cucumber 1,150
+Training,Cucumber 10,720
+Training,Cucumber 11,699
+Training,Cucumber 12,392
+Training,Cucumber 13,468
+Training,Cucumber 3,474
+Training,Cucumber 4,228
+Training,Cucumber 5,708
+Training,Cucumber 6,977
+Training,Cucumber 7,709
+Training,Cucumber 8,697
+Training,Cucumber 9,702
+Training,Dates 1,490
+Training,Dates 2,959
+Training,Eggplant 1,468
+Training,Eggplant long 1,240
+Training,Fig 1,702
+Training,Ginger 1,297
+Training,Ginger 2,436
+Training,Gooseberry 1,466
+Training,Granadilla 1,490
+Training,Grape 1,469
+Training,Grape Blue 1,984
+Training,Grape Pink 1,492
+Training,Grape White 1,490
+Training,Grape White 2,490
+Training,Grape White 3,492
+Training,Grape White 4,471
+Training,Grape pink 2,711
+Training,Grapefruit Pink 1,490
+Training,Grapefruit White 1,492
+Training,Guava 1,490
+Training,Hazelnut 1,464
+Training,Huckleberry 1,490
+Training,Kaki 1,490
+Training,Kiwi 1,466
+Training,Kiwi 2,684
+Training,Kiwi 3,466
+Training,Kohlrabi 1,471
+Training,Kumquats 1,490
+Training,Lemon 1,492
+Training,Lemon Meyer 1,490
+Training,Limes 1,490
+Training,Lychee 1,490
+Training,Mandarine 1,490
+Training,Mango 1,490
+Training,Mango Red 1,426
+Training,Mangostan 1,300
+Training,Maracuja 1,490
+Training,Melon Piel de Sapo 1,738
+Training,Mulberry 1,492
+Training,Mushroom champignon 1,711
+Training,Mushroom champignon 2,710
+Training,Mushroom champignon 3,729
+Training,Mushroom champignon 4,710
+Training,Mushroom champignon 5,707
+Training,Nectarine 1,492
+Training,Nectarine Flat 1,480
+Training,Nectarine Flat 2,463
+Training,Nut 1,241
+Training,Nut 2,240
+Training,Nut 3,240
+Training,Nut 4,239
+Training,Nut 5,243
+Training,Nut Forest 1,654
+Training,Nut Pecan 1,534
+Training,Onion 2,765
+Training,Onion Red 1,450
+Training,Onion Red 2,720
+Training,Onion Red 3,445
+Training,Onion White 1,438
+Training,Onion White 2,310
+Training,Orange 1,479
+Training,Orange 2,702
+Training,Orange 3,716
+Training,Orange 5,710
+Training,Orange peeled 1,480
+Training,Papaya 1,492
+Training,Papaya 2,725
+Training,Passion Fruit 1,490
+Training,Peach 1,492
+Training,Peach 2,738
+Training,Peach 3,927
+Training,Peach 4,720
+Training,Peach 5,720
+Training,Peach 6,714
+Training,Peach Flat 1,492
+Training,Peanut shell 1x 1,159
+Training,Peanut shell 2x 1,559
+Training,Peanut shell 3x 1,340
+Training,Pear 1,492
+Training,Pear 10,701
+Training,Pear 11,698
+Training,Pear 12,469
+Training,Pear 13,720
+Training,Pear 14,690
+Training,Pear 2,696
+Training,Pear 3,449
+Training,Pear 5,704
+Training,Pear 6,708
+Training,Pear 7,709
+Training,Pear 8,702
+Training,Pear 9,928
+Training,Pear Abate 1,490
+Training,Pear Forelle 1,702
+Training,Pear Kaiser 1,300
+Training,Pear Monster 1,490
+Training,Pear Red 1,666
+Training,Pear Stone 1,711
+Training,Pear Williams 1,490
+Training,Pepino 1,490
+Training,Pepper 1,686
+Training,Pepper 2,480
+Training,Pepper Green 1,444
+Training,Pepper Orange 1,702
+Training,Pepper Orange 2,707
+Training,Pepper Red 1,666
+Training,Pepper Red 2,233
+Training,Pepper Red 3,472
+Training,Pepper Red 4,477
+Training,Pepper Red 5,709
+Training,Pepper Yellow 1,666
+Training,Physalis 1,492
+Training,Physalis with Husk 1,492
+Training,Physalis with husk 2,720
+Training,Physalis with husk 3,720
+Training,Pineapple 1,490
+Training,Pineapple Mini 1,493
+Training,Pistachio 1,699
+Training,Pitahaya Red 1,490
+Training,Pitahaya red 2,710
+Training,Pitahaya red 3,702
+Training,Plum 1,447
+Training,Plum 2,420
+Training,Plum 3,900
+Training,Plum 4,698
+Training,Plum 5,678
+Training,Pomegranate 1,492
+Training,Pomelo Sweetie 1,450
+Training,Potato Red 1,450
+Training,Potato Red 2,453
+Training,Potato Sweet 1,450
+Training,Potato White 1,450
+Training,Quince 1,490
+Training,Quince 2,728
+Training,Quince 3,731
+Training,Quince 4,750
+Training,Rambutan 1,492
+Training,Raspberry 1,490
+Training,Raspberry 2,437
+Training,Raspberry 3,442
+Training,Raspberry 4,453
+Training,Raspberry 5,227
+Training,Raspberry 6,450
+Training,Redcurrant 1,492
+Training,Redcurrant 2,464
+Training,Salak 1,490
+Training,Strawberry 1,492
+Training,Strawberry 2,267
+Training,Strawberry 3,684
+Training,Strawberry Wedge 1,738
+Training,Tamarillo 1,490
+Training,Tangelo 1,490
+Training,Tomato 1,738
+Training,Tomato 10,691
+Training,Tomato 11,474
+Training,Tomato 2,672
+Training,Tomato 3,738
+Training,Tomato 4,479
+Training,Tomato 5,669
+Training,Tomato 7,700
+Training,Tomato 8,722
+Training,Tomato 9,720
+Training,Tomato Cherry Maroon 1,302
+Training,Tomato Cherry Orange 1,302
+Training,Tomato Cherry Red 1,492
+Training,Tomato Cherry Red 2,302
+Training,Tomato Cherry Yellow 1,303
+Training,Tomato Heart 1,684
+Training,Tomato Maroon 1,367
+Training,Tomato Maroon 2,445
+Training,Tomato Yellow 1,459
+Training,Walnut 1,735
+Training,Watermelon 1,475
+Training,Zucchini 1,240
+Training,Zucchini Green 1,144
+Training,Zucchini dark 1,383
+Training,garlic bulb 1,483
+Training,grape pink 3,476
+Training,orange 4,948

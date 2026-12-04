@@ -1,0 +1,101 @@
+{
+  "best_model": "SVM",
+  "reason": "SVM is within 0.002 macro F1 of the best held-out validation score (0.9371) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.",
+  "seed": 42,
+  "best_parameters": {
+    "KNN": {
+      "memory": "Memory(location=C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\feature_cache\\pipeline)",
+      "steps": [
+        [
+          "normalize",
+          "Normalizer()"
+        ],
+        [
+          "scale",
+          "StandardScaler()"
+        ],
+        [
+          "pca",
+          "PCA(n_components=32, random_state=42, svd_solver='randomized')"
+        ],
+        [
+          "model",
+          "KNeighborsClassifier(n_jobs=1, n_neighbors=3, weights='distance')"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false
+    },
+    "SVM": {
+      "memory": "Memory(location=C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\feature_cache\\pipeline)",
+      "steps": [
+        [
+          "normalize",
+          "Normalizer()"
+        ],
+        [
+          "scale",
+          "StandardScaler()"
+        ],
+        [
+          "pca",
+          "PCA(n_components=32, random_state=42, svd_solver='randomized')"
+        ],
+        [
+          "model",
+          "SVC(C=np.float64(0.115279871282324), cache_size=512,\n    gamma=np.float64(0.0812324508558869), kernel='linear', random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false
+    },
+    "Random Forest": {
+      "memory": "Memory(location=C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\feature_cache\\pipeline)",
+      "steps": [
+        [
+          "normalize",
+          "Normalizer()"
+        ],
+        [
+          "scale",
+          "StandardScaler()"
+        ],
+        [
+          "pca",
+          "PCA(n_components=32, random_state=42, svd_solver='randomized')"
+        ],
+        [
+          "model",
+          "RandomForestClassifier(n_jobs=1, random_state=42)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false
+    },
+    "Gaussian NB": {
+      "memory": "Memory(location=C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\feature_cache\\pipeline)",
+      "steps": [
+        [
+          "normalize",
+          "Normalizer()"
+        ],
+        [
+          "scale",
+          "StandardScaler()"
+        ],
+        [
+          "pca",
+          "PCA(n_components=32, random_state=42, svd_solver='randomized')"
+        ],
+        [
+          "model",
+          "GaussianNB(var_smoothing=0.01)"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false
+    }
+  },
+  "frozen_at_utc": "2026-12-04T17:33:42.445372+00:00",
+  "test_opened": false
+}

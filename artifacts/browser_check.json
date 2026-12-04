@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "browser": "msedge",
+  "javascript_errors": [],
+  "checks": [
+    "All three tabs and charts rendered",
+    "Actual valid + corrupt batch upload",
+    "Corrupt file isolated"
+  ],
+  "screenshots": [
+    "prediction.png",
+    "comparison.png",
+    "clustering.png",
+    "batch_upload.png"
+  ]
+}

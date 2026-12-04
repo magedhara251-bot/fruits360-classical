@@ -1,0 +1,67 @@
+FRUITLAB — FINAL RESULTS
+
+        model  cv_f1_macro  train_f1_macro  validation_f1_macro  test_accuracy  test_precision_macro  test_recall_macro  test_f1_macro  final_fit_seconds  test_predict_seconds   diagnosis
+          KNN     0.861030        1.000000             0.893043       0.963307              0.968903           0.965240       0.962812           1.217093              0.810668 Overfitting
+          SVM     0.925762        0.989883             0.937113       0.992785              0.993755           0.993660       0.993608          13.537189              6.842645    Balanced
+Random Forest     0.861175        1.000000             0.874137       0.964853              0.971044           0.963826       0.963291          23.376333              0.330873 Overfitting
+  Gaussian NB     0.835893        0.949132             0.874977       0.898681              0.909026           0.894873       0.896018           0.437256              0.150468    Balanced
+
+SVM is within 0.002 macro F1 of the best held-out validation score (0.9371) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.
+
+SAMPLE SIZES
+{
+  "classes": 50,
+  "training_images_audited": 29125,
+  "readable_training_images": 29125,
+  "ambiguous_training_filenames_excluded": 1,
+  "corrupt_training_images": 0,
+  "tuning_pool": 7500,
+  "tuning_target_per_class": 150,
+  "development_after_purge": 5278,
+  "held_out_validation": 1505,
+  "final_training_subset": 19840,
+  "final_target_per_class": 400,
+  "feature_extraction_or_cache_seconds": 102.29531880002469,
+  "official_test_readable": 9702,
+  "official_test_corrupt": 0
+}
+
+CLUSTERING
+{
+  "adjusted_rand_index": 0.39881425583428454,
+  "silhouette": 0.22891020774841309,
+  "silhouette_sample_size": 2500,
+  "observed_clusters": 50,
+  "fit_seconds": 3.1081314999610186,
+  "requested_clusters": 50,
+  "interpretation": "Cluster IDs are arbitrary; ARI compares partitions without relabeling. K equals the configured class count, not a tuned Test optimum."
+}
+
+OFFICIAL SPLIT LIMITATION
+{
+  "test_rows_with_exact_training_bytes": 0,
+  "test_rows_with_measured_near_training_match": 6638,
+  "action": "Reported only after model freeze; official Test kept intact; no retuning.",
+  "interpretation": "Official Test may share capture sequences. These scores are not evidence of unseen-specimen generalization."
+}
+
+PHONE HOLDOUT
+{
+  "status": "not provided",
+  "images": 0,
+  "metrics": null,
+  "preprocessing_comparison": {
+    "off": {
+      "status": "not provided",
+      "images": 0,
+      "metrics": null
+    },
+    "on": {
+      "status": "not provided",
+      "images": 0,
+      "metrics": null
+    }
+  },
+  "note": "Add your own phone photos under phone_holdout/<exact class name>/. No score is fabricated.",
+  "model_version": "baseline"
+}
