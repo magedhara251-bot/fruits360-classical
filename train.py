@@ -89,7 +89,9 @@ def evaluate_phone(estimator, folder: Path, classes: list[str], out: Path, suffi
                   "note": "Separate user-photo holdout; not used for training, recommendation or tuning."}
         pd.DataFrame({"path": table.path, "true_class": table.label, "prediction_preprocessing_off": predicted,
                       "prediction_preprocessing_on": processed_predictions,
-                      "segmentation_status": [d["status"] for d in processing_details]}).to_csv(out / f"{suffix}_predictions.csv", index=False)
+                      "segmentation_status": [d["status"] for d in processing_details],
+                      "mask_fraction": [d.get("foreground_fraction") for d in processing_details],
+                      "mask_warning": [d.get("mask_warning") for d in processing_details]}).to_csv(out / f"{suffix}_predictions.csv", index=False)
     comparison_rows = [{"preprocessing": mode, "status": item["status"], "images": item["images"],
                         **(item["metrics"] or {"accuracy": None, "precision_macro": None, "recall_macro": None, "f1_macro": None}),
                         "segmentation_fallbacks": item.get("original_image_fallbacks", 0)}
@@ -274,8 +276,26 @@ if __name__ == "__main__":
     parser.add_argument("--phone-holdout", type=Path, default=PHONE_HOLDOUT)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--thorough", action="store_true", help="More candidates and PCA component choices")
+    parser.add_argument("--augment-copies", type=int, default=5, help="Training-only copies per source; 0 reproduces the original studio experiment")
+    parser.add_argument("--frozen-artifacts", type=Path, default=ARTIFACTS, help="Existing baseline class list, models and identical parent manifests")
+    parser.add_argument("--backgrounds-dir", type=Path, default=None, help="Dedicated background photos; defaults to two CC0 photographic textures")
     arguments = parser.parse_args()
     if arguments.tuning_per_class <= 0 or (arguments.final_per_class > 0 and arguments.final_per_class <= arguments.tuning_per_class):
         parser.error("Use a positive tuning cap and a larger final cap (or --final-per-class 0).")
+    if arguments.augment_copies < 0:
+        parser.error("--augment-copies cannot be negative")
+    if arguments.augment_copies and not (arguments.frozen_artifacts / "models" / "SVM.joblib").exists():
+        parser.error("First build the frozen studio baseline using --augment-copies 0, then rerun with --augment-copies 5 and the same class list and data.")
     with threadpool_limits(limits=2):
-        run(arguments)
+        if arguments.augment_copies:
+            from train_augmented import run_augmented
+            if arguments.out.resolve() == arguments.frozen_artifacts.resolve():
+                from deploy_artifacts import deploy_artifacts
+                target = arguments.out
+                arguments.out = arguments.cache / ("run_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")) / "artifacts"
+                run_augmented(arguments)
+                print("Previous model backup:", deploy_artifacts(arguments.out, target), flush=True)
+            else:
+                run_augmented(arguments)
+        else:
+            run(arguments)

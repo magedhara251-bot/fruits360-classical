@@ -94,7 +94,8 @@ def curves(pipeline, X, y, cv: list, out: Path, model_name: str, thoroughly: boo
                           "validation_std": val_scores.std(axis=1)})
     frame.to_csv(out / "learning_curve.csv", index=False)
     _curve_plot(frame, "training_examples", out / "learning_curve.png", f"{model_name}: learning curve", "Training examples")
-    kind = type(pipeline.named_steps["model"]).__name__
+    base_pipeline = pipeline.estimator if hasattr(pipeline, "bank_path") else pipeline
+    kind = type(base_pipeline.named_steps["model"]).__name__
     if kind == "SVC":
         parameter, values = "model__C", [.1, 1., 10., 100.]
     elif kind == "KNeighborsClassifier":
@@ -103,6 +104,8 @@ def curves(pipeline, X, y, cv: list, out: Path, model_name: str, thoroughly: boo
         parameter, values = "model__min_samples_leaf", [1, 3, 8, 16]
     else:
         parameter, values = "model__var_smoothing", [1e-9, 1e-5, .001, .1]
+    if hasattr(pipeline, "bank_path"):
+        parameter = "estimator__" + parameter
     ts, vs = validation_curve(clone(pipeline), X, y, param_name=parameter, param_range=values,
                               cv=cv, scoring="f1_macro", n_jobs=1, error_score="raise")
     vf = pd.DataFrame({"parameter_value": values, "train_mean": ts.mean(axis=1), "train_std": ts.std(axis=1),
@@ -202,6 +205,13 @@ def write_report(table: pd.DataFrame, summary: dict, out: Path):
 <h2>Diagnostics</h2>"""
     for file in ("model_comparison.png", "learning_curve.png", "validation_curve.png", "feature_importance.png", "clusters.png", "class_balance.png"):
         text += f"<p><img src='{file}' alt='{file}'></p>"
+    if summary.get("web_holdout"):
+        web = summary["web_holdout"]
+        text += ("<h2>Independent web photos — not phone photos</h2><p>"
+                 + html.escape(web["label_granularity"]) + "</p>"
+                 + pd.DataFrame(web["comparison"]).to_html(index=False, float_format=lambda value: f"{value:.4f}")
+                 + "<p>" + html.escape(web["independence"]) + "</p><p>" + html.escape(web["limitations"]) + "</p>"
+                 + "<p><a href='../data/web_holdout/SOURCES.csv'>Photo sources, credits and licenses</a></p>")
     text += "<p>Dataset: Mihai Oltean, Fruits-360. CC BY-SA 4.0. See README for attribution and methodology.</p></html>"
     (out / "results_report.html").write_text(text, encoding="utf-8")
     final_text = ("FRUITLAB — FINAL RESULTS\n\n" + rows.to_string(index=False) +
@@ -211,3 +221,7 @@ def write_report(table: pd.DataFrame, summary: dict, out: Path):
                   json.dumps(summary["official_overlap_audit"], indent=2) + "\n\nPHONE HOLDOUT\n" +
                   json.dumps(summary["phone_holdout"], indent=2))
     (out / "FINAL_RESULTS.txt").write_text(final_text, encoding="utf-8")
+    if summary.get("web_holdout"):
+        with (out / "FINAL_RESULTS.txt").open("a", encoding="utf-8") as handle:
+            handle.write("\n\nINDEPENDENT WEB PHOTOS — TYPE-LEVEL, NOT PHONE PHOTOS\n" +
+                         pd.DataFrame(summary["web_holdout"]["comparison"]).to_string(index=False))

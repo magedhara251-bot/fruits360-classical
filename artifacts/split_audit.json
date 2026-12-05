@@ -108,6 +108,8 @@
       "visual_scope": "same class; exact duplicates checked across all classes"
     }
   ],
-  "seed": 42,
-  "limitation": "Temporal blocks and defined visual duplicate checks are proxies; no specimen IDs are available."
+  "same_parent_splits_as_baseline": true,
+  "augmentation": "fit-only expansion of each selected Training parent; calibration and validation see only original held-out parents",
+  "development_effective_rows": 31668,
+  "seed": 42
 }

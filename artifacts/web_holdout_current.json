@@ -1,0 +1,57 @@
+{
+  "status": "evaluated",
+  "dataset_kind": "web photos, not phone photos",
+  "images": 40,
+  "types": [
+    "Kiwi",
+    "Pineapple",
+    "Strawberry",
+    "Pomegranate",
+    "Fig",
+    "Avocado",
+    "Orange",
+    "Plum"
+  ],
+  "images_per_type": {
+    "Avocado": 5,
+    "Fig": 5,
+    "Kiwi": 5,
+    "Orange": 5,
+    "Pineapple": 5,
+    "Plum": 5,
+    "Pomegranate": 5,
+    "Strawberry": 5
+  },
+  "label_granularity": "type-level; numbered Fruits-360 varieties cannot be verified in these web photographs",
+  "mapping_rule": "Map the unchanged 50-class prediction to its fruit type. All other predicted types count as errors.",
+  "model": "KNN",
+  "model_version": "augmented_v1_20261205T164407",
+  "model_sha256": "f7488de5d2b4aae9febfa2fa54f2b88d3ff1064edf9b1125e4823bad9fcaa281",
+  "source_manifest_sha256": "1bb8e4aaa4c2d736d2a22abd32272359b9fd27526c4da89d2ae4d88803602913",
+  "comparison": [
+    {
+      "preprocessing": "off",
+      "images": 40,
+      "accuracy": 0.075,
+      "precision_macro": 0.11160714285714285,
+      "recall_macro": 0.07500000000000001,
+      "f1_macro": 0.08432539682539682,
+      "ood_warnings": 0,
+      "mask_warnings": 0,
+      "original_image_fallbacks": 0
+    },
+    {
+      "preprocessing": "on",
+      "images": 40,
+      "accuracy": 0.075,
+      "precision_macro": 0.049999999999999996,
+      "recall_macro": 0.07500000000000001,
+      "f1_macro": 0.05795454545454545,
+      "ood_warnings": 0,
+      "mask_warnings": 6,
+      "original_image_fallbacks": 0
+    }
+  ],
+  "independence": "Collected and visually selected after model fitting; frozen before predictions; never used for tuning, training or augmentation backgrounds.",
+  "limitations": "Small curated sample, not a random real-world benchmark. Do not tune using these results. No phone-photo score is claimed."
+}

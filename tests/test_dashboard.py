@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import joblib
+import numpy as np
 from PIL import Image
 from streamlit.testing.v1 import AppTest
 
@@ -50,6 +51,18 @@ class DashboardTests(unittest.TestCase):
         app.sidebar.text_input(key="supported_fruit_query").set_value("Mango").run()
         gallery = next(item for item in app.sidebar.expander if item.label.startswith("Supported fruits"))
         self.assertEqual(len(gallery.get("image")), 2)
+
+    def test_ood_warning_is_visible_for_a_flagged_upload(self):
+        from ood import OOD_MESSAGE
+        bundle = joblib.load(ARTIFACTS / "best_model.joblib")
+        if "ood" not in bundle:
+            self.skipTest("Run augmented training to create the OOD reference")
+        buffer = io.BytesIO(); Image.fromarray(bundle["prototypes"][0]["preview"]).save(buffer,format="PNG")
+        uploaded = io.BytesIO(buffer.getvalue()); uploaded.name = "warning_fixture.png"
+        with patch("streamlit.file_uploader", return_value=[uploaded]), patch("inference.assess_ood", return_value=(np.array([1e5]), np.array([True]))):
+            app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+        self.assertEqual(len(app.exception),0,[e.message for e in app.exception])
+        self.assertTrue(any(OOD_MESSAGE in warning.value for warning in app.warning))
 
 
 if __name__ == "__main__":

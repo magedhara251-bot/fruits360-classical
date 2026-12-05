@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the frozen, checksum-verified attribution manifest.
+data/web_holdout/SOURCES.csv -text -whitespace

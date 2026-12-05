@@ -1,0 +1,3 @@
+training,validation_macro_f1,synthetic_stress_macro_f1
+"studio only, same frozen settings",0.8930426646265583,0.11388637604344927
+original plus five source-linked augmentations,0.8927290337329318,0.4652085304503972

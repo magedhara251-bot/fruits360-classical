@@ -2,5 +2,17 @@
   "status": "not provided",
   "images": 0,
   "metrics": null,
+  "preprocessing_comparison": {
+    "off": {
+      "status": "not provided",
+      "images": 0,
+      "metrics": null
+    },
+    "on": {
+      "status": "not provided",
+      "images": 0,
+      "metrics": null
+    }
+  },
   "note": "Add your own phone photos under phone_holdout/<exact class name>/. No score is fabricated."
 }

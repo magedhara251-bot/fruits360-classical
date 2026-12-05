@@ -1,0 +1,13 @@
+{
+  "cohort_images": 40,
+  "scope": "exact byte overlap globally; defined visual near-matches within fruit type",
+  "training": {
+    "exact_bytes": 0,
+    "measured_near_matches": []
+  },
+  "official_test": {
+    "exact_bytes": 0,
+    "measured_near_matches": []
+  },
+  "passed": true
+}

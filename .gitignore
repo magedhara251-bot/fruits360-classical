@@ -11,6 +11,13 @@ data/fruits-360/
 !/data/phone_holdout/**/
 !/data/phone_holdout/**/.gitkeep
 !/data/phone_holdout/README.txt
+/data/web_holdout/**
+!/data/web_holdout/**/
+!/data/web_holdout/SOURCES.csv
+!/data/web_holdout/DATASET.json
+!/data/web_holdout/SELECTION.json
+!/data/web_holdout/OVERLAP_AUDIT.json
+!/data/web_holdout/README.txt
 artifacts/.retrain_cache/
 artifacts/.retrain.lock
 artifacts/*.pending.joblib
@@ -25,6 +32,7 @@ artifacts/*_manifest.csv
 artifacts/test_predictions_*.csv
 artifacts/cluster_projection.csv
 artifacts/*.png
+artifacts/*.jpg
 screenshots/*.png
 !screenshots/github_preview.png
 .env

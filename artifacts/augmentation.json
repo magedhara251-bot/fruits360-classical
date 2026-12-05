@@ -1,0 +1,33 @@
+{
+  "version": "shared-mask-bg-hue15-sv25-blur1.5-scale40-100-v1",
+  "feature_version": "hsv8x4x4-hog32-rgb8-v1",
+  "copies": 5,
+  "sources": [
+    {
+      "name": "skimage.data.grass",
+      "sha256": "c7ca5c984d6b5a2787506e70a42bcac22b164b00e8e1cf9e06cf76b8110c5734",
+      "license": "CC0",
+      "source": "https://scikit-image.org/docs/stable/api/skimage.data.html"
+    },
+    {
+      "name": "skimage.data.gravel",
+      "sha256": "e73bd88250cbfd7f96f232357ecad0d2302252483457337f5cf79d2c5b82227a",
+      "license": "CC0",
+      "source": "https://scikit-image.org/docs/stable/api/skimage.data.html"
+    }
+  ],
+  "seed": 42,
+  "fingerprint": "d846f5ccfaacb94509c71ffdd34ec9a00eed582b17c5f61329e2bb321494b5fc",
+  "parent_images": 19840,
+  "augmented_copies": 99200,
+  "effective_training_rows": 119040,
+  "mask_fallback_parents": 0,
+  "bank_path": "C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\feature_cache\\augmentation\\augmented_d846f5ccfaacb945.npy",
+  "shape": [
+    19840,
+    6,
+    644
+  ],
+  "leakage_rule": "fit() expands only the source-parent IDs present in its own purged Training fold; validation sees originals only.",
+  "generation_or_cache_seconds": 360.0896911999989
+}

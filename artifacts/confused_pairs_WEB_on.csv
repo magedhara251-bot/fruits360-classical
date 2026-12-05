@@ -1,0 +1,19 @@
+true_class,predicted_class,count
+Kiwi,Pineapple,4
+Fig,Other predicted class,4
+Avocado,Other predicted class,4
+Pineapple,Other predicted class,3
+Pomegranate,Other predicted class,3
+Orange,Pineapple,3
+Strawberry,Pineapple,2
+Orange,Other predicted class,2
+Plum,Pineapple,2
+Plum,Strawberry,2
+Kiwi,Other predicted class,1
+Pineapple,Strawberry,1
+Strawberry,Other predicted class,1
+Pomegranate,Pineapple,1
+Pomegranate,Strawberry,1
+Fig,Pineapple,1
+Avocado,Pineapple,1
+Plum,Other predicted class,1

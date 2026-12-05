@@ -43,7 +43,8 @@ def validate(data: Path, scratch: Path):
     assert not (target / ".retrain.lock").exists()
     assert result["phone_holdout"]["status"] == "not provided"
     assert hashlib.sha256((ARTIFACTS / "best_model.joblib").read_bytes()).hexdigest() == original
-    evidence = {"status": "passed", "test": "Real isolated fixed-setting SVM retrain with 8 unused official Training images as software fixtures",
+    evidence = {"status": "passed", "test": f"Real isolated fixed-setting {result['model']} retrain with 8 unused official Training images as software fixtures",
+        "model": result["model"], "augmentation_copies_per_parent": result.get("augmentation_copies_per_parent", 0),
         "backup_bytes_match_old_model": True, "baseline_deployment_unchanged": True,
         "new_images": result["new_unique_images"], "final_fit_seconds": result["final_fit_seconds"],
         "updated_validation_metrics": result["validation_metrics"],

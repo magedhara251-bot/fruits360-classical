@@ -1,8 +1,15 @@
-test_all_model_choices_render (test_dashboard.DashboardTests.test_all_model_choices_render) ... 2026-12-04 22:53:27.588 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_five_deterministic_variants_use_declared_ranges_and_both_background_types (test_augmentation_ood.AugmentationTests.test_five_deterministic_variants_use_declared_ranges_and_both_background_types) ... ok
+test_group_calibration_accepts_parent_ids_and_production_features (test_augmentation_ood.AugmentationTests.test_group_calibration_accepts_parent_ids_and_production_features) ... ok
+test_only_selected_parent_children_fit_scaler_and_portable_inference_needs_no_cache (test_augmentation_ood.AugmentationTests.test_only_selected_parent_children_fit_scaler_and_portable_inference_needs_no_cache) ... ok
+test_cutoff_is_the_training_only_99th_percentile (test_augmentation_ood.OodAndMaskTests.test_cutoff_is_the_training_only_99th_percentile) ... ok
+test_mask_warning_strict_boundaries (test_augmentation_ood.OodAndMaskTests.test_mask_warning_strict_boundaries) ... ok
+test_all_model_choices_render (test_dashboard.DashboardTests.test_all_model_choices_render) ... 2026-12-06 00:21:37.344 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_batch_upload_and_corrupt_image (test_dashboard.DashboardTests.test_batch_upload_and_corrupt_image) ... 2026-12-04 22:53:34.105 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_batch_upload_and_corrupt_image (test_dashboard.DashboardTests.test_batch_upload_and_corrupt_image) ... 2026-12-06 00:21:56.142 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_supported_fruits_gallery_has_every_saved_class (test_dashboard.DashboardTests.test_supported_fruits_gallery_has_every_saved_class) ... 2026-12-04 22:53:35.562 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_ood_warning_is_visible_for_a_flagged_upload (test_dashboard.DashboardTests.test_ood_warning_is_visible_for_a_flagged_upload) ... 2026-12-06 00:21:57.544 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_supported_fruits_gallery_has_every_saved_class (test_dashboard.DashboardTests.test_supported_fruits_gallery_has_every_saved_class) ... 2026-12-06 00:21:58.236 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
 test_crops_pads_square_and_whitens_background (test_preprocess.PreprocessingTests.test_crops_pads_square_and_whitens_background) ... ok
 test_off_preserves_original_and_feature_values (test_preprocess.PreprocessingTests.test_off_preserves_original_and_feature_values) ... ok
@@ -20,8 +27,11 @@ test_training_and_upload_descriptor_parity (test_project.FeatureTests.test_train
 test_duplicate_requires_color_and_hash_agreement (test_project.SplitTests.test_duplicate_requires_color_and_hash_agreement) ... ok
 test_holdout_copies_and_nested_folders_rejected (test_project.SplitTests.test_holdout_copies_and_nested_folders_rejected) ... ok
 test_visual_and_temporal_overlaps_are_purged (test_project.SplitTests.test_visual_and_temporal_overlaps_are_purged) ... ok
+test_frozen_provenance_has_five_open_license_photos_per_type (test_web_holdout.FrozenWebTests.test_frozen_provenance_has_five_open_license_photos_per_type) ... ok
+test_type_mapping_does_not_pretend_numbered_varieties_are_known (test_web_holdout.WebTypeTests.test_type_mapping_does_not_pretend_numbered_varieties_are_known) ... ok
+test_web_holdout_cannot_supply_training_backgrounds (test_web_holdout.WebTypeTests.test_web_holdout_cannot_supply_training_backgrounds) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 10.015s
+Ran 28 tests in 25.683s
 
 OK

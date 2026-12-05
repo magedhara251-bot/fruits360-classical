@@ -1,16 +1,11 @@
 true_class,predicted_class,count
-Cherry 2,Cherry 4,204
-Apple Golden 3,Apple Granny Smith 1,31
-Cherry 4,Cherry 2,26
-Pear 1,Apple Granny Smith 1,18
-Pear Kaiser 1,Pear 12,16
-Pomegranate 1,Peach 1,16
-Apple Granny Smith 1,Apple Golden 3,13
-Pear 1,Apple Golden 3,12
-Tomato 1,Tomato 2,10
-Pear Forelle 1,Pear 11,3
-Pear Forelle 1,Pear 9,3
-Peach 1,Pepper 1,1
-Pear Forelle 1,Kohlrabi 1,1
-Pear Forelle 1,Peach 3,1
-Pomegranate 1,Grape Pink 1,1
+Cherry 2,Cherry 4,200
+Cherry 4,Cherry 2,24
+Pear 1,Apple Golden 3,23
+Pomegranate 1,Peach 1,20
+Apple Granny Smith 1,Apple Golden 3,19
+Apple Golden 3,Apple Granny Smith 1,11
+Pear 1,Apple Granny Smith 1,10
+Pear Forelle 1,Peach 3,6
+Pear Forelle 1,Apple Pink Lady 1,2
+Pear Forelle 1,Pear 11,1

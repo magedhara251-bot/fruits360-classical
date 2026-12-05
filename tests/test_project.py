@@ -88,7 +88,8 @@ class ArtifactTests(unittest.TestCase):
         classes = json.loads((ARTIFACTS / "class_list.json").read_text())
         self.assertEqual(len(classes), N_CLASSES)
         n = len(pd.read_csv(ARTIFACTS / "final_training_manifest.csv"))
-        self.assertEqual(fitted_pipeline(self.bundle["estimator"]).named_steps["scale"].n_samples_seen_, n)
+        multiplier = self.bundle.get("training_policy", {}).get("augment_copies", 0) + 1
+        self.assertEqual(fitted_pipeline(self.bundle["estimator"]).named_steps["scale"].n_samples_seen_, n * multiplier)
         self.assertEqual(self.bundle["estimator"].classes_.tolist(), classes)
 
     def test_batch_corrupt_upload_isolated(self):

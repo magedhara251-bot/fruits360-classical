@@ -1,0 +1,3 @@
+preprocessing,images,accuracy,precision_macro,recall_macro,f1_macro,ood_warnings,mask_warnings,original_image_fallbacks
+off,40,0.075,0.11160714285714285,0.07500000000000001,0.08432539682539682,0,0,0
+on,40,0.075,0.049999999999999996,0.07500000000000001,0.05795454545454545,0,6,0

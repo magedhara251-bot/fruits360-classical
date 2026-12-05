@@ -12,6 +12,13 @@ from config import SEED
 _GRABCUT_LOCK = Lock()
 
 
+def mask_size_warning(fraction: float | None) -> str | None:
+    """Warn on the requested strict <10% or >95% retained-pixel boundaries."""
+    if fraction is not None and (fraction < .10 or fraction > .95):
+        return f"Segmentation mask keeps {fraction:.1%} of pixels (expected 10–95%); the isolation may be unreliable."
+    return None
+
+
 def _largest_object(mask: np.ndarray) -> np.ndarray:
     """Select one large component, mildly favoring an object near the image center."""
     count, labels, stats, centers = cv2.connectedComponentsWithStats(mask.astype(np.uint8), 8)
@@ -36,15 +43,17 @@ def isolate_fruit(image: Image.Image, max_edge: int = 512) -> tuple[Image.Image,
     height, width = rgb.shape[:2]
     details = {"status": "fallback", "method": "classical border color + GrabCut",
                "input_size": list(original.size), "detection_size": [width, height],
-               "foreground_fraction": None, "crop_box": None}
+               "foreground_fraction": None, "crop_box": None, "mask_warning": None}
 
     def fallback(reason):
-        return original.copy(), {**details, "message": reason + " Original image used."}
+        return original.copy(), {**details, "mask_warning": mask_size_warning(details["foreground_fraction"]),
+                                 "message": reason + " Original image used."}
 
     if min(height, width) < 16:
         return fallback("Image too small for reliable foreground segmentation.")
     lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
     if np.max(lab.std(axis=(0, 1))) < 2:
+        details["foreground_fraction"] = 0.
         return fallback("No reliable foreground contrast detected.")
     band = max(2, int(min(height, width) * .025))
     border = np.zeros((height, width), bool)
@@ -88,11 +97,13 @@ def isolate_fruit(image: Image.Image, max_edge: int = 512) -> tuple[Image.Image,
     foreground = _largest_object(foreground)
     contours, _ = cv2.findContours(foreground.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not contours:
+        details["foreground_fraction"] = 0.
         return fallback("No foreground object found.")
     filled = np.zeros((height, width), np.uint8)
     cv2.drawContours(filled, [max(contours, key=cv2.contourArea)], -1, 1, cv2.FILLED)
     foreground = filled.astype(bool)
     fraction = float(foreground.mean())
+    details.update(foreground_fraction=fraction, mask_warning=mask_size_warning(fraction))
     if not .005 <= fraction <= .95:
         return fallback("Foreground mask was too small or covered almost the whole image.")
     x, y, w, h = cv2.boundingRect(filled)
@@ -112,4 +123,5 @@ def prepare_input(image: Image.Image, enabled: bool = False) -> tuple[Image.Imag
     """Preserve original RGB pixels exactly when preprocessing is switched off."""
     if enabled:
         return isolate_fruit(image)
-    return image.convert("RGB"), {"status": "off", "method": "none", "message": "Upload preprocessing is off."}
+    return image.convert("RGB"), {"status": "off", "method": "none", "message": "Upload preprocessing is off.",
+                                 "foreground_fraction": None, "mask_warning": None}

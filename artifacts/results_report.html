@@ -1,7 +1,7 @@
 <!doctype html><html lang='en'><meta charset='utf-8'><title>Fruits-360 | Results</title>
 <style>body{font:16px system-ui;background:#f5f8fc;color:#102335;margin:3rem auto;max-width:1200px;padding:0 1rem}h1{color:#087f73}table{border-collapse:collapse;background:white;font-size:13px}td,th{padding:10px;border-bottom:1px solid #ddd}img{max-width:100%}pre{white-space:pre-wrap;background:white;padding:20px}.card{background:white;padding:24px;border-radius:16px;margin:20px 0}</style>
-<h1>Fruits-360 · Classical pattern recognition</h1><p>Best validation-based model: <b>SVM</b></p>
-<p>SVM is within 0.002 macro F1 of the best held-out validation score (0.9371) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.</p><div class='card'><table border="1" class="dataframe">
+<h1>Fruits-360 · Classical pattern recognition</h1><p>Best validation-based model: <b>KNN</b></p>
+<p>KNN is within 0.002 macro F1 of the best held-out validation score (0.8927) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.</p><div class='card'><table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>model</th>
@@ -20,85 +20,119 @@
   <tbody>
     <tr>
       <td>KNN</td>
-      <td>0.8610</td>
+      <td>0.8637</td>
       <td>1.0000</td>
-      <td>0.8930</td>
-      <td>0.9633</td>
-      <td>0.9689</td>
-      <td>0.9652</td>
-      <td>0.9628</td>
-      <td>1.2171</td>
-      <td>0.8107</td>
+      <td>0.8927</td>
+      <td>0.9674</td>
+      <td>0.9735</td>
+      <td>0.9707</td>
+      <td>0.9679</td>
+      <td>5.4070</td>
+      <td>3.0403</td>
       <td>Overfitting</td>
     </tr>
     <tr>
       <td>SVM</td>
-      <td>0.9258</td>
-      <td>0.9899</td>
-      <td>0.9371</td>
-      <td>0.9928</td>
-      <td>0.9938</td>
-      <td>0.9937</td>
-      <td>0.9936</td>
-      <td>13.5372</td>
-      <td>6.8426</td>
-      <td>Balanced</td>
+      <td>0.8228</td>
+      <td>0.9550</td>
+      <td>0.8385</td>
+      <td>0.9386</td>
+      <td>0.9433</td>
+      <td>0.9392</td>
+      <td>0.9377</td>
+      <td>324.4155</td>
+      <td>50.7620</td>
+      <td>Overfitting</td>
     </tr>
     <tr>
       <td>Random Forest</td>
-      <td>0.8612</td>
+      <td>0.8660</td>
       <td>1.0000</td>
-      <td>0.8741</td>
-      <td>0.9649</td>
-      <td>0.9710</td>
-      <td>0.9638</td>
-      <td>0.9633</td>
-      <td>23.3763</td>
-      <td>0.3309</td>
+      <td>0.8767</td>
+      <td>0.9777</td>
+      <td>0.9833</td>
+      <td>0.9799</td>
+      <td>0.9788</td>
+      <td>144.5981</td>
+      <td>0.2418</td>
       <td>Overfitting</td>
     </tr>
     <tr>
       <td>Gaussian NB</td>
-      <td>0.8359</td>
-      <td>0.9491</td>
-      <td>0.8750</td>
-      <td>0.8987</td>
-      <td>0.9090</td>
-      <td>0.8949</td>
-      <td>0.8960</td>
-      <td>0.4373</td>
-      <td>0.1505</td>
-      <td>Balanced</td>
+      <td>0.7625</td>
+      <td>0.8709</td>
+      <td>0.7796</td>
+      <td>0.8047</td>
+      <td>0.8318</td>
+      <td>0.8142</td>
+      <td>0.8006</td>
+      <td>2.3575</td>
+      <td>0.1023</td>
+      <td>Overfitting</td>
     </tr>
   </tbody>
 </table></div>
 <div class='card'><h2>Evaluation scope and limitations</h2><pre>{
-  &quot;best_model&quot;: &quot;SVM&quot;,
-  &quot;recommendation&quot;: &quot;SVM is within 0.002 macro F1 of the best held-out validation score (0.9371) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.&quot;,
+  &quot;best_model&quot;: &quot;KNN&quot;,
+  &quot;recommendation&quot;: &quot;KNN is within 0.002 macro F1 of the best held-out validation score (0.8927) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.&quot;,
   &quot;sample_sizes&quot;: {
     &quot;classes&quot;: 50,
     &quot;training_images_audited&quot;: 29125,
     &quot;readable_training_images&quot;: 29125,
-    &quot;ambiguous_training_filenames_excluded&quot;: 1,
     &quot;corrupt_training_images&quot;: 0,
+    &quot;ambiguous_training_filenames_excluded&quot;: 1,
     &quot;tuning_pool&quot;: 7500,
     &quot;tuning_target_per_class&quot;: 150,
     &quot;development_after_purge&quot;: 5278,
+    &quot;development_effective_rows&quot;: 31668,
     &quot;held_out_validation&quot;: 1505,
     &quot;final_training_subset&quot;: 19840,
     &quot;final_target_per_class&quot;: 400,
-    &quot;feature_extraction_or_cache_seconds&quot;: 102.29531880002469,
+    &quot;final_training_effective_rows&quot;: 119040,
+    &quot;feature_extraction_or_cache_seconds&quot;: 0.8451301000022795,
     &quot;official_test_readable&quot;: 9702,
     &quot;official_test_corrupt&quot;: 0
   },
+  &quot;augmentation&quot;: {
+    &quot;version&quot;: &quot;shared-mask-bg-hue15-sv25-blur1.5-scale40-100-v1&quot;,
+    &quot;feature_version&quot;: &quot;hsv8x4x4-hog32-rgb8-v1&quot;,
+    &quot;copies&quot;: 5,
+    &quot;sources&quot;: [
+      {
+        &quot;name&quot;: &quot;skimage.data.grass&quot;,
+        &quot;sha256&quot;: &quot;c7ca5c984d6b5a2787506e70a42bcac22b164b00e8e1cf9e06cf76b8110c5734&quot;,
+        &quot;license&quot;: &quot;CC0&quot;,
+        &quot;source&quot;: &quot;https://scikit-image.org/docs/stable/api/skimage.data.html&quot;
+      },
+      {
+        &quot;name&quot;: &quot;skimage.data.gravel&quot;,
+        &quot;sha256&quot;: &quot;e73bd88250cbfd7f96f232357ecad0d2302252483457337f5cf79d2c5b82227a&quot;,
+        &quot;license&quot;: &quot;CC0&quot;,
+        &quot;source&quot;: &quot;https://scikit-image.org/docs/stable/api/skimage.data.html&quot;
+      }
+    ],
+    &quot;seed&quot;: 42,
+    &quot;fingerprint&quot;: &quot;d846f5ccfaacb94509c71ffdd34ec9a00eed582b17c5f61329e2bb321494b5fc&quot;,
+    &quot;parent_images&quot;: 19840,
+    &quot;augmented_copies&quot;: 99200,
+    &quot;effective_training_rows&quot;: 119040,
+    &quot;mask_fallback_parents&quot;: 0,
+    &quot;bank_path&quot;: &quot;C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\feature_cache\\augmentation\\augmented_d846f5ccfaacb945.npy&quot;,
+    &quot;shape&quot;: [
+      19840,
+      6,
+      644
+    ],
+    &quot;leakage_rule&quot;: &quot;fit() expands only the source-parent IDs present in its own purged Training fold; validation sees originals only.&quot;,
+    &quot;generation_or_cache_seconds&quot;: 360.0896911999989
+  },
   &quot;clustering&quot;: {
-    &quot;adjusted_rand_index&quot;: 0.39881425583428454,
-    &quot;silhouette&quot;: 0.22891020774841309,
+    &quot;adjusted_rand_index&quot;: 0.18797008918108318,
+    &quot;silhouette&quot;: 0.13197503983974457,
     &quot;silhouette_sample_size&quot;: 2500,
-    &quot;observed_clusters&quot;: 50,
-    &quot;fit_seconds&quot;: 3.1081314999610186,
-    &quot;requested_clusters&quot;: 50,
-    &quot;interpretation&quot;: &quot;Cluster IDs are arbitrary; ARI compares partitions without relabeling. K equals the configured class count, not a tuned Test optimum.&quot;
+    &quot;observed_clusters&quot;: 23,
+    &quot;fit_seconds&quot;: 21.343920300001628,
+    &quot;requested_clusters&quot;: 50
   },
   &quot;official_overlap_audit&quot;: {
     &quot;test_rows_with_exact_training_bytes&quot;: 0,
@@ -122,15 +156,110 @@
         &quot;metrics&quot;: null
       }
     },
-    &quot;note&quot;: &quot;Add your own phone photos under phone_holdout/&lt;exact class name&gt;/. No score is fabricated.&quot;,
-    &quot;model_version&quot;: &quot;baseline&quot;
+    &quot;note&quot;: &quot;Add your own phone photos under phone_holdout/&lt;exact class name&gt;/. No score is fabricated.&quot;
   },
-  &quot;curve_parameter&quot;: &quot;model__C&quot;,
-  &quot;total_seconds&quot;: 308.808563800063,
-  &quot;probability_note&quot;: &quot;SVM uses sigmoid calibration on purged group folds. Other model probabilities are uncalibrated. No score is a guarantee.&quot;,
+  &quot;curve_parameter&quot;: &quot;estimator__model__n_neighbors&quot;,
+  &quot;total_seconds&quot;: 1178.1475413999979,
   &quot;data_root&quot;: &quot;C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\kaggle-fruits-50&quot;,
   &quot;feature_version&quot;: &quot;hsv8x4x4-hog32-rgb8-v1&quot;,
   &quot;seed&quot;: 42,
-  &quot;scope&quot;: &quot;50 selected classes; tuning sample and larger final sample from Training only. Official Test is reported once after selection.&quot;
+  &quot;probability_note&quot;: &quot;SVM calibration holds out original parent groups; their augmentations never enter fitting for that fold.&quot;,
+  &quot;scope&quot;: &quot;Identical parent splits; five augmentations per fitting source; frozen hyperparameters. Repeated official Test monitoring, not a new untouched test.&quot;,
+  &quot;model_version&quot;: &quot;augmented_v1_20261205T164407&quot;,
+  &quot;web_holdout&quot;: {
+    &quot;status&quot;: &quot;evaluated&quot;,
+    &quot;dataset_kind&quot;: &quot;web photos, not phone photos&quot;,
+    &quot;images&quot;: 40,
+    &quot;types&quot;: [
+      &quot;Kiwi&quot;,
+      &quot;Pineapple&quot;,
+      &quot;Strawberry&quot;,
+      &quot;Pomegranate&quot;,
+      &quot;Fig&quot;,
+      &quot;Avocado&quot;,
+      &quot;Orange&quot;,
+      &quot;Plum&quot;
+    ],
+    &quot;images_per_type&quot;: {
+      &quot;Avocado&quot;: 5,
+      &quot;Fig&quot;: 5,
+      &quot;Kiwi&quot;: 5,
+      &quot;Orange&quot;: 5,
+      &quot;Pineapple&quot;: 5,
+      &quot;Plum&quot;: 5,
+      &quot;Pomegranate&quot;: 5,
+      &quot;Strawberry&quot;: 5
+    },
+    &quot;label_granularity&quot;: &quot;type-level; numbered Fruits-360 varieties cannot be verified in these web photographs&quot;,
+    &quot;mapping_rule&quot;: &quot;Map the unchanged 50-class prediction to its fruit type. All other predicted types count as errors.&quot;,
+    &quot;model&quot;: &quot;KNN&quot;,
+    &quot;model_version&quot;: &quot;augmented_v1_20261205T164407&quot;,
+    &quot;model_sha256&quot;: &quot;f7488de5d2b4aae9febfa2fa54f2b88d3ff1064edf9b1125e4823bad9fcaa281&quot;,
+    &quot;source_manifest_sha256&quot;: &quot;1bb8e4aaa4c2d736d2a22abd32272359b9fd27526c4da89d2ae4d88803602913&quot;,
+    &quot;comparison&quot;: [
+      {
+        &quot;preprocessing&quot;: &quot;off&quot;,
+        &quot;images&quot;: 40,
+        &quot;accuracy&quot;: 0.075,
+        &quot;precision_macro&quot;: 0.11160714285714285,
+        &quot;recall_macro&quot;: 0.07500000000000001,
+        &quot;f1_macro&quot;: 0.08432539682539682,
+        &quot;ood_warnings&quot;: 0,
+        &quot;mask_warnings&quot;: 0,
+        &quot;original_image_fallbacks&quot;: 0
+      },
+      {
+        &quot;preprocessing&quot;: &quot;on&quot;,
+        &quot;images&quot;: 40,
+        &quot;accuracy&quot;: 0.075,
+        &quot;precision_macro&quot;: 0.049999999999999996,
+        &quot;recall_macro&quot;: 0.07500000000000001,
+        &quot;f1_macro&quot;: 0.05795454545454545,
+        &quot;ood_warnings&quot;: 0,
+        &quot;mask_warnings&quot;: 6,
+        &quot;original_image_fallbacks&quot;: 0
+      }
+    ],
+    &quot;independence&quot;: &quot;Collected and visually selected after model fitting; frozen before predictions; never used for tuning, training or augmentation backgrounds.&quot;,
+    &quot;limitations&quot;: &quot;Small curated sample, not a random real-world benchmark. Do not tune using these results. No phone-photo score is claimed.&quot;
+  }
 }</pre></div>
-<h2>Diagnostics</h2><p><img src='model_comparison.png' alt='model_comparison.png'></p><p><img src='learning_curve.png' alt='learning_curve.png'></p><p><img src='validation_curve.png' alt='validation_curve.png'></p><p><img src='feature_importance.png' alt='feature_importance.png'></p><p><img src='clusters.png' alt='clusters.png'></p><p><img src='class_balance.png' alt='class_balance.png'></p><p>Dataset: Mihai Oltean, Fruits-360. CC BY-SA 4.0. See README for attribution and methodology.</p></html>
+<h2>Diagnostics</h2><p><img src='model_comparison.png' alt='model_comparison.png'></p><p><img src='learning_curve.png' alt='learning_curve.png'></p><p><img src='validation_curve.png' alt='validation_curve.png'></p><p><img src='feature_importance.png' alt='feature_importance.png'></p><p><img src='clusters.png' alt='clusters.png'></p><p><img src='class_balance.png' alt='class_balance.png'></p><h2>Independent web photos — not phone photos</h2><p>type-level; numbered Fruits-360 varieties cannot be verified in these web photographs</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>preprocessing</th>
+      <th>images</th>
+      <th>accuracy</th>
+      <th>precision_macro</th>
+      <th>recall_macro</th>
+      <th>f1_macro</th>
+      <th>ood_warnings</th>
+      <th>mask_warnings</th>
+      <th>original_image_fallbacks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>off</td>
+      <td>40</td>
+      <td>0.0750</td>
+      <td>0.1116</td>
+      <td>0.0750</td>
+      <td>0.0843</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>on</td>
+      <td>40</td>
+      <td>0.0750</td>
+      <td>0.0500</td>
+      <td>0.0750</td>
+      <td>0.0580</td>
+      <td>0</td>
+      <td>6</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table><p>Collected and visually selected after model fitting; frozen before predictions; never used for tuning, training or augmentation backgrounds.</p><p>Small curated sample, not a random real-world benchmark. Do not tune using these results. No phone-photo score is claimed.</p><p><a href='../data/web_holdout/SOURCES.csv'>Photo sources, credits and licenses</a></p><p>Dataset: Mihai Oltean, Fruits-360. CC BY-SA 4.0. See README for attribution and methodology.</p></html>

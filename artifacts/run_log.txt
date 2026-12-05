@@ -1,28 +1,38 @@
-DATASET INSPECTION (before loading features): {"root": "C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\kaggle-fruits-50", "class_count": 50, "training_images": 29126, "test_images": 9702, "training_min_per_class": 300, "training_max_per_class": 928, "training_imbalance_ratio": 3.0933333333333333, "test_pixels_read_during_inspection": false, "structure": "Training/<class>/*.{jpg,png}; Test/<class>/*.{jpg,png}"}
-Decoding/auditing all 29,125 selected-class Training images; Test remains closed.
-SAMPLE SIZES: {"classes": 50, "training_images_audited": 29125, "readable_training_images": 29125, "ambiguous_training_filenames_excluded": 1, "corrupt_training_images": 0, "tuning_pool": 7500, "tuning_target_per_class": 150, "development_after_purge": 5278, "held_out_validation": 1505, "final_training_subset": 19840, "final_target_per_class": 400, "feature_extraction_or_cache_seconds": 102.29531880002469}
-TUNING KNN ...
-  CV F1=0.8610; train=1.0000; validation=0.8930; Overfitting; search=7.4s
-TUNING SVM ...
-  CV F1=0.9258; train=0.9899; validation=0.9371; Balanced; search=26.7s
-TUNING Random Forest ...
-  CV F1=0.8612; train=1.0000; validation=0.8741; Overfitting; search=40.4s
-TUNING Gaussian NB ...
-  CV F1=0.8359; train=0.9491; validation=0.8750; Balanced; search=1.3s
-FROZEN RECOMMENDATION: SVM. SVM is within 0.002 macro F1 of the best held-out validation score (0.9371) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.
-Generating group-safe learning/validation curves and feature-family importance ...
-FINAL FIT KNN on 19,840 Training examples ...
-FINAL FIT SVM on 19,840 Training examples ...
-FINAL FIT Random Forest on 19,840 Training examples ...
-FINAL FIT Gaussian NB on 19,840 Training examples ...
-All models/settings frozen. Opening official Test for the one final evaluation ...
-
-FINAL RESULTS
-        model  cv_f1_macro  train_f1_macro  validation_f1_macro  test_accuracy  test_precision_macro  test_recall_macro  test_f1_macro  final_fit_seconds  test_predict_seconds   diagnosis
-          KNN     0.861030        1.000000             0.893043       0.963307              0.968903           0.965240       0.962812           1.217093              0.810668 Overfitting
-          SVM     0.925762        0.989883             0.937113       0.992785              0.993755           0.993660       0.993608          13.537189              6.842645    Balanced
-Random Forest     0.861175        1.000000             0.874137       0.964853              0.971044           0.963826       0.963291          23.376333              0.330873 Overfitting
-  Gaussian NB     0.835893        0.949132             0.874977       0.898681              0.909026           0.894873       0.896018           0.437256              0.150468    Balanced
-CLUSTERING: {"adjusted_rand_index": 0.39881425583428454, "silhouette": 0.22891020774841309, "silhouette_sample_size": 2500, "observed_clusters": 50, "fit_seconds": 3.1081314999610186, "requested_clusters": 50, "interpretation": "Cluster IDs are arbitrary; ARI compares partitions without relabeling. K equals the configured class count, not a tuned Test optimum."}
-PHONE HOLDOUT: {"status": "not provided", "images": 0, "metrics": null, "note": "Add your own phone photos under phone_holdout/<exact class name>/. No score is fabricated."}
-Results saved to C:\Users\zara2\Documents\Codex\2026-12-04\you-are-a-senior-ml-engineer\outputs\fruits360-classical\artifacts; total elapsed 308.8s
+DATASET: {"root": "C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\kaggle-fruits-50", "class_count": 50, "training_images": 29126, "test_images": 9702, "training_min_per_class": 300, "training_max_per_class": 928, "training_imbalance_ratio": 3.0933333333333333, "test_pixels_read_during_inspection": false, "structure": "Training/<class>/*.{jpg,png}; Test/<class>/*.{jpg,png}"}
+IDENTICAL PARENT SPLITS: 5,278 development; 1,505 validation; 19,840 final.
+Augmentation cache: 2,000/19,840 parents
+Augmentation cache: 4,000/19,840 parents
+Augmentation cache: 6,000/19,840 parents
+Augmentation cache: 8,000/19,840 parents
+Augmentation cache: 10,000/19,840 parents
+Augmentation cache: 12,000/19,840 parents
+Augmentation cache: 14,000/19,840 parents
+Augmentation cache: 16,000/19,840 parents
+Augmentation cache: 18,000/19,840 parents
+SAMPLES: {"classes": 50, "training_images_audited": 29125, "readable_training_images": 29125, "corrupt_training_images": 0, "ambiguous_training_filenames_excluded": 1, "tuning_pool": 7500, "tuning_target_per_class": 150, "development_after_purge": 5278, "development_effective_rows": 31668, "held_out_validation": 1505, "final_training_subset": 19840, "final_target_per_class": 400, "final_training_effective_rows": 119040, "feature_extraction_or_cache_seconds": 0.8451301000022795}
+AUGMENTED GROUPED CV KNN ...
+  KNN: train F1=1.0000; validation F1=0.8927; CV=0.8637; fit=1.5s
+AUGMENTED GROUPED CV SVM ...
+  SVM: train F1=0.9550; validation F1=0.8385; CV=0.8228; fit=42.4s
+AUGMENTED GROUPED CV Random Forest ...
+  Random Forest: train F1=1.0000; validation F1=0.8767; CV=0.8660; fit=33.7s
+AUGMENTED GROUPED CV Gaussian NB ...
+  Gaussian NB: train F1=0.8709; validation F1=0.7796; CV=0.7625; fit=0.7s
+FROZEN AUGMENTED RECOMMENDATION: KNN
+ABLATION (phone-independent synthetic stress):
+                                      training  validation_macro_f1  synthetic_stress_macro_f1
+             studio only, same frozen settings             0.893043                   0.113886
+original plus five source-linked augmentations             0.892729                   0.465209
+FINAL AUGMENTED FIT KNN: 19,840 parents / 119,040 rows ...
+FINAL AUGMENTED FIT SVM: 19,840 parents / 119,040 rows ...
+FINAL AUGMENTED FIT Random Forest: 19,840 parents / 119,040 rows ...
+FINAL AUGMENTED FIT Gaussian NB: 19,840 parents / 119,040 rows ...
+Models and augmentation choices frozen. Official Test is repeated monitoring only.
+FINAL AUGMENTED RESULTS
+        model  validation_f1_macro  test_f1_macro  final_fit_seconds
+          KNN             0.892729       0.967928           5.407040
+          SVM             0.838454       0.937697         324.415530
+Random Forest             0.876687       0.978757         144.598071
+  Gaussian NB             0.779596       0.800619           2.357476
+PHONE HOLDOUT: {"status": "not provided", "images": 0, "metrics": null, "preprocessing_comparison": {"off": {"status": "not provided", "images": 0, "metrics": null}, "on": {"status": "not provided", "images": 0, "metrics": null}}, "note": "Add your own phone photos under phone_holdout/<exact class name>/. No score is fabricated."}
+Complete: C:\Users\zara2\Documents\Codex\2026-12-04\you-are-a-senior-ml-engineer\work\augmented_run\artifacts; elapsed 1178.1s

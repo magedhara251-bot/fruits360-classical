@@ -1,8 +1,64 @@
 true_class,predicted_class,count
-Cherry 2,Cherry 4,38
-Cherry 4,Cherry 2,17
-Apple Golden 3,Apple Granny Smith 1,9
-Strawberry 1,Pear 12,3
-Apple Granny Smith 1,Pear 1,1
-Pear 10,Pear 11,1
-Pear 11,Pear 10,1
+Peach 1,Grape Pink 1,68
+Cherry 2,Cherry 4,66
+Pear 1,Apple Golden 3,49
+Cherry 2,Pomegranate 1,34
+Apple Golden 3,Apple Granny Smith 1,31
+Peach 3,Pear 9,25
+Cherry 4,Cherry 2,24
+Pear 9,Peach 3,23
+Pear Kaiser 1,Physalis with husk 3,21
+Pepper 1,Tomato 9,21
+Pear 11,Apple 12,20
+Apple Granny Smith 1,Apple Golden 3,15
+Pear 9,Apple 13,11
+Strawberry 1,Mango Red 1,11
+Apple 13,Pear 9,10
+Peach 1,Tomato Yellow 1,10
+Cactus fruit 1,Apple 13,9
+Pear 11,Kohlrabi 1,9
+Apple 10,Tomato 10,8
+Pomegranate 1,Peach 1,8
+Tomato 9,Pepper 1,8
+Grape Pink 1,Orange 2,7
+Apple 10,Orange 2,6
+Apple 11,Mango Red 1,6
+Pear 11,Pear 10,6
+Pear 10,Peach 3,5
+Tomato 10,Orange 2,5
+Cactus fruit 1,Pear 12,4
+Cactus fruit 1,Pear Forelle 1,4
+Cactus fruit green 1,Tomato 11,4
+Kohlrabi 1,Apple 12,4
+Mango Red 1,Nut Forest 1,4
+Pear 10,Apple 12,4
+Pear 11,Peanut shell 3x 1,4
+Pear Forelle 1,Pear 9,4
+Physalis with husk 3,Pear Kaiser 1,4
+Apple 10,Tomato 9,3
+Apple 13,Peach 3,3
+Cherry 4,Pomegranate 1,3
+Peach 3,Apple 13,3
+Pear 10,Pear 9,3
+Pepper 1,Nut Forest 1,3
+Apple 12,Pear 11,2
+Apple Pink Lady 1,Nut Forest 1,2
+Fig 1,Plum 2,2
+Pepper 1,Tomato 1,2
+Physalis with husk 3,Peach 3,2
+Cactus fruit 1,Orange 2,1
+Cactus fruit 1,Pear 10,1
+Cherry 3,Cherry 2,1
+Grape Pink 1,Strawberry 1,1
+Orange 2,Apple 10,1
+Orange 2,Pepper 1,1
+Peach 3,Pear Forelle 1,1
+Pear 1,Cactus fruit 1,1
+Pear 10,Kohlrabi 1,1
+Pepper 1,Apple 10,1
+Pepper 1,Grape Pink 1,1
+Strawberry 1,Pear 12,1
+Strawberry 1,Pear Forelle 1,1
+Strawberry 1,Tomato 9,1
+Tomato 10,Apple 10,1
+Tomato Yellow 1,Peach 1,1

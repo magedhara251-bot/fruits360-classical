@@ -1,15 +1,17 @@
 {
   "status": "passed",
-  "test": "Real isolated fixed-setting SVM retrain with 8 unused official Training images as software fixtures",
+  "test": "Real isolated fixed-setting KNN retrain with 8 unused official Training images as software fixtures",
+  "model": "KNN",
+  "augmentation_copies_per_parent": 5,
   "backup_bytes_match_old_model": true,
   "baseline_deployment_unchanged": true,
   "new_images": 8,
-  "final_fit_seconds": 12.783118900028057,
+  "final_fit_seconds": 2.925514300004579,
   "updated_validation_metrics": {
-    "accuracy": 0.9505522088353414,
-    "precision_macro": 0.9529139341291771,
-    "recall_macro": 0.9453907440832586,
-    "f1_macro": 0.9436816149000004
+    "accuracy": 0.8810240963855421,
+    "precision_macro": 0.8874319300352203,
+    "recall_macro": 0.8732572712214101,
+    "f1_macro": 0.8695517284445822
   },
   "fixture_note": "Software fixtures, not new phone photos or a claimed real-world performance improvement."
 }

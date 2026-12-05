@@ -1,0 +1,10 @@
+,Kiwi,Pineapple,Strawberry,Pomegranate,Fig,Avocado,Orange,Plum,Other predicted class
+Kiwi,0,4,0,0,0,0,0,0,1
+Pineapple,0,1,1,0,0,0,0,0,3
+Strawberry,0,2,2,0,0,0,0,0,1
+Pomegranate,0,1,1,0,0,0,0,0,3
+Fig,0,1,0,0,0,0,0,0,4
+Avocado,0,1,0,0,0,0,0,0,4
+Orange,0,3,0,0,0,0,0,0,2
+Plum,0,2,2,0,0,0,0,0,1
+Other predicted class,0,0,0,0,0,0,0,0,0

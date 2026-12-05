@@ -20,11 +20,11 @@ def validate(url: str, channel: str):
         errors = []; page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url, wait_until="networkidle")
         page.get_by_text("A fresh look at recognition.").wait_for(timeout=60000)
-        page.locator('[data-testid="stPlotlyChart"]:visible .barlayer .point path').first.wait_for(timeout=60000)
+        page.locator('[data-testid="stPlotlyChart"]:visible .barlayer .point path').last.wait_for(timeout=60000)
         page.wait_for_timeout(800); page.screenshot(path=str(screenshots / "prediction.png"))
         page.get_by_role("tab", name="Model Comparison", exact=False).click()
         page.get_by_text("Export comparison · CSV", exact=True).wait_for(timeout=60000)
-        page.locator('[data-testid="stPlotlyChart"]:visible .barlayer .point path').first.wait_for(timeout=60000)
+        page.locator('[data-testid="stPlotlyChart"]:visible .barlayer .point path').last.wait_for(timeout=60000)
         page.wait_for_timeout(800); page.screenshot(path=str(screenshots / "comparison.png"))
         page.get_by_role("tab", name="Clustering", exact=False).click()
         page.locator('[data-testid="stPlotlyChart"]:visible canvas').first.wait_for(timeout=60000)
@@ -42,7 +42,7 @@ def validate(url: str, channel: str):
         fixtures.append({"name": "corrupt_upload.jpg", "mimeType": "image/jpeg", "buffer": b"not an image"})
         page.locator('input[type="file"]').set_input_files(fixtures)
         page.get_by_text("Download batch predictions · CSV", exact=True).wait_for(timeout=60000)
-        page.locator('[data-testid="stPlotlyChart"]:visible .barlayer .point path').first.wait_for(timeout=60000)
+        page.locator('[data-testid="stPlotlyChart"]:visible .barlayer .point path').last.wait_for(timeout=60000)
         page.wait_for_timeout(800); page.screenshot(path=str(screenshots / "batch_upload.png"))
         assert page.get_by_text("corrupt_upload.jpg", exact=False).count() > 0
         assert not errors, errors

@@ -68,7 +68,9 @@ def refit_model(name: str, tuned: Pipeline, X: np.ndarray, y: np.ndarray, cv: li
 def fitted_pipeline(estimator) -> Pipeline:
     """Find the fitted feature pipeline inside either a plain or calibrated model."""
     if isinstance(estimator, CalibratedClassifierCV):
-        return estimator.calibrated_classifiers_[0].estimator
+        estimator = estimator.calibrated_classifiers_[0].estimator
+    if hasattr(estimator, "effective_training_rows_"):
+        estimator = estimator.estimator_
     return estimator
 
 

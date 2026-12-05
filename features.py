@@ -14,6 +14,12 @@ FEATURE_BLOCKS = {"HSV color": (0, 128), "HOG texture": (128, 452), "RGB pixels"
 FEATURE_VERSION = "hsv8x4x4-hog32-rgb8-v1"
 
 
+def foreground_mask(rgb: np.ndarray, hsv: np.ndarray | None = None) -> np.ndarray:
+    """Return the shared near-white-background mask for normalized RGB pixels."""
+    hsv = rgb2hsv(rgb) if hsv is None else hsv
+    return (hsv[..., 1] > .08) | (hsv[..., 2] < .92)
+
+
 def open_rgb(source: str | Path | bytes) -> Image.Image:
     """Decode fully, apply EXIF orientation, and return a detached RGB image."""
     handle = io.BytesIO(source) if isinstance(source, bytes) else source
@@ -27,7 +33,7 @@ def describe(image: Image.Image) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     rgb = np.asarray(image.resize((IMAGE_SIZE, IMAGE_SIZE), Image.Resampling.LANCZOS), dtype=np.float32) / 255
     hsv = rgb2hsv(rgb)
     # Exclude the nearly white background where possible; fall back for white fruits.
-    foreground = (hsv[..., 1] > .08) | (hsv[..., 2] < .92)
+    foreground = foreground_mask(rgb, hsv)
     points = hsv[foreground] if foreground.sum() >= 20 else hsv.reshape(-1, 3)
     hist = np.histogramdd(points, bins=(8, 4, 4), range=((0, 1), (0, 1), (0, 1)))[0].ravel()
     hist = np.sqrt(hist / max(hist.sum(), 1))

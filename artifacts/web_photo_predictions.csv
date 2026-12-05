@@ -1,0 +1,81 @@
+id,true_type,predicted_class,predicted_type,preprocessing,ood_distance,ood_warning,mask_fraction,mask_warning,preprocessing_status
+Pineapple_25211393,Pineapple,Apple 11,Other predicted class,off,20.894622802734375,False,,,off
+Pineapple_119917076,Pineapple,Apple Pink Lady 1,Other predicted class,off,11.330153465270996,False,,,off
+Pineapple_296434,Pineapple,Cherry 4,Other predicted class,off,12.981513977050781,False,,,off
+Pineapple_54851384,Pineapple,Pineapple 1,Pineapple,off,13.323657989501953,False,,,off
+Pineapple_40688279,Pineapple,Pear 11,Other predicted class,off,13.863221168518066,False,,,off
+Strawberry_98158191,Strawberry,Strawberry 3,Strawberry,off,14.418344497680664,False,,,off
+Strawberry_24916505,Strawberry,Physalis with husk 3,Other predicted class,off,15.307518005371094,False,,,off
+Strawberry_85822836,Strawberry,Orange 2,Orange,off,14.266145706176758,False,,,off
+Pomegranate_75331522,Pomegranate,Pineapple 1,Pineapple,off,16.5402774810791,False,,,off
+Pomegranate_194930585,Pomegranate,Cactus fruit green 1,Other predicted class,off,11.245234489440918,False,,,off
+Pomegranate_891294,Pomegranate,Pineapple 1,Pineapple,off,10.956164360046387,False,,,off
+Pomegranate_163239938,Pomegranate,Strawberry 3,Strawberry,off,12.356595039367676,False,,,off
+Pomegranate_154700517,Pomegranate,Tomato 11,Other predicted class,off,11.807661056518555,False,,,off
+Fig_30454698,Fig,Pineapple 1,Pineapple,off,14.129347801208496,False,,,off
+Fig_53357966,Fig,Pear 11,Other predicted class,off,17.433311462402344,False,,,off
+Avocado_17003956,Avocado,Cactus fruit green 1,Other predicted class,off,20.473369598388672,False,,,off
+Avocado_24894373,Avocado,Tomato Yellow 1,Other predicted class,off,15.835440635681152,False,,,off
+Avocado_164307594,Avocado,Pineapple 1,Pineapple,off,10.392448425292969,False,,,off
+Avocado_115583270,Avocado,Avocado 2,Avocado,off,16.14380645751953,False,,,off
+Avocado_26398648,Avocado,Pepper Red 4,Other predicted class,off,14.57182502746582,False,,,off
+Orange_98469414,Orange,Peach 1,Other predicted class,off,15.946961402893066,False,,,off
+Orange_164959,Orange,Peach 2,Other predicted class,off,22.088563919067383,False,,,off
+Orange_116608117,Orange,Pepper 1,Other predicted class,off,13.115801811218262,False,,,off
+Orange_30431836,Orange,Grape White 3,Other predicted class,off,22.32181167602539,False,,,off
+Orange_20606450,Orange,Grape Pink 1,Other predicted class,off,20.242767333984375,False,,,off
+Plum_27750371,Plum,Cactus fruit 1,Other predicted class,off,14.739556312561035,False,,,off
+Plum_163239217,Plum,Cherry 2,Other predicted class,off,12.714055061340332,False,,,off
+Plum_1477490,Plum,Tomato Yellow 1,Other predicted class,off,18.172475814819336,False,,,off
+Plum_7762246,Plum,Strawberry 3,Strawberry,off,16.31941032409668,False,,,off
+Plum_24895098,Plum,Avocado 2,Avocado,off,13.744361877441406,False,,,off
+Kiwi_3563567,Kiwi,Cactus fruit 1,Other predicted class,off,14.61916446685791,False,,,off
+Kiwi_65257,Kiwi,Pineapple 1,Pineapple,off,14.484827041625977,False,,,off
+Kiwi_44430401,Kiwi,Tomato Yellow 1,Other predicted class,off,12.822892189025879,False,,,off
+Kiwi_153139983,Kiwi,Apple 10,Other predicted class,off,12.732255935668945,False,,,off
+Kiwi_93368109,Kiwi,Tomato 11,Other predicted class,off,19.144466400146484,False,,,off
+Fig_124481022,Fig,Physalis with husk 3,Other predicted class,off,14.942975044250488,False,,,off
+Fig_6106161,Fig,Strawberry 3,Strawberry,off,15.223005294799805,False,,,off
+Fig_44034954,Fig,Cactus fruit green 1,Other predicted class,off,13.623039245605469,False,,,off
+Strawberry_88887629,Strawberry,Tomato Yellow 1,Other predicted class,off,14.173644065856934,False,,,off
+Strawberry_40016301,Strawberry,Pineapple 1,Pineapple,off,23.960548400878906,False,,,off
+Pineapple_25211393,Pineapple,Pear Forelle 1,Other predicted class,on,10.759115219116211,False,0.424666394335512,,applied
+Pineapple_119917076,Pineapple,Pear 10,Other predicted class,on,15.409379005432129,False,0.3736521402994792,,applied
+Pineapple_296434,Pineapple,Strawberry 1,Strawberry,on,15.23870849609375,False,0.5452349357057417,,applied
+Pineapple_54851384,Pineapple,Cactus fruit 1,Other predicted class,on,17.459230422973633,False,0.4812270220588235,,applied
+Pineapple_40688279,Pineapple,Pineapple 1,Pineapple,on,12.937936782836914,False,0.073461847899729,Segmentation mask keeps 7.3% of pixels (expected 10–95%); the isolation may be unreliable.,applied
+Strawberry_98158191,Strawberry,Pear Forelle 1,Other predicted class,on,13.484825134277344,False,0.3662974039713542,,applied
+Strawberry_24916505,Strawberry,Strawberry 1,Strawberry,on,16.520877838134766,False,0.2882792154947917,,applied
+Strawberry_85822836,Strawberry,Pineapple 1,Pineapple,on,12.440266609191895,False,0.6770756964809385,,applied
+Pomegranate_75331522,Pomegranate,Nut Forest 1,Other predicted class,on,15.114053726196289,False,0.2600462793255132,,applied
+Pomegranate_194930585,Pomegranate,Strawberry 3,Strawberry,on,14.579294204711914,False,0.07918802897135417,Segmentation mask keeps 7.9% of pixels (expected 10–95%); the isolation may be unreliable.,applied
+Pomegranate_891294,Pomegranate,Pineapple 1,Pineapple,on,8.768095016479492,False,0.4581705729166667,,applied
+Pomegranate_163239938,Pomegranate,Apple 11,Other predicted class,on,17.969646453857422,False,0.3359222412109375,,applied
+Pomegranate_154700517,Pomegranate,Grape Pink 1,Other predicted class,on,10.719892501831055,False,0.0819854736328125,Segmentation mask keeps 8.2% of pixels (expected 10–95%); the isolation may be unreliable.,applied
+Fig_30454698,Fig,Pineapple 1,Pineapple,on,15.176041603088379,False,0.35025427476415094,,applied
+Fig_53357966,Fig,Peanut shell 3x 1,Other predicted class,on,12.888100624084473,False,0.2843373616536458,,applied
+Avocado_17003956,Avocado,Cactus fruit green 1,Other predicted class,on,20.098722457885742,False,0.5776235219594594,,applied
+Avocado_24894373,Avocado,Grape White 3,Other predicted class,on,16.532838821411133,False,0.2763315836588542,,applied
+Avocado_164307594,Avocado,Pineapple 1,Pineapple,on,14.110892295837402,False,0.7183948863636364,,applied
+Avocado_115583270,Avocado,Pear 11,Other predicted class,on,19.49138832092285,False,0.11343016862170088,,applied
+Avocado_26398648,Avocado,Apple 12,Other predicted class,on,14.51298713684082,False,0.7831686580882353,,applied
+Orange_98469414,Orange,Pineapple 1,Pineapple,on,14.052459716796875,False,0.6544400659824047,,applied
+Orange_164959,Orange,Pepper 1,Other predicted class,on,10.715876579284668,False,0.569856484030837,,applied
+Orange_116608117,Orange,Pineapple 1,Pineapple,on,12.790738105773926,False,0.26815461991094147,,applied
+Orange_30431836,Orange,Pineapple 1,Pineapple,on,16.016292572021484,False,0.797265625,,applied
+Orange_20606450,Orange,Grape White 3,Other predicted class,on,16.935998916625977,False,0.40645046737536655,,applied
+Plum_27750371,Plum,Strawberry 3,Strawberry,on,12.724997520446777,False,0.48747365285923755,,applied
+Plum_163239217,Plum,Pineapple 1,Pineapple,on,14.16183090209961,False,0.5681813557942709,,applied
+Plum_1477490,Plum,Pineapple 1,Pineapple,on,14.11593246459961,False,0.8695271809895834,,applied
+Plum_7762246,Plum,Strawberry 3,Strawberry,on,10.900003433227539,False,0.13505200696480937,,applied
+Plum_24895098,Plum,Pepper Red 4,Other predicted class,on,13.992451667785645,False,0.4672387831703911,,applied
+Kiwi_3563567,Kiwi,Peanut shell 3x 1,Other predicted class,on,15.265460014343262,False,0.4935323660714286,,applied
+Kiwi_65257,Kiwi,Pineapple 1,Pineapple,on,14.576470375061035,False,0.6368721367801047,,applied
+Kiwi_44430401,Kiwi,Pineapple 1,Pineapple,on,15.782211303710938,False,0.047978719075520836,Segmentation mask keeps 4.8% of pixels (expected 10–95%); the isolation may be unreliable.,applied
+Kiwi_153139983,Kiwi,Pineapple 1,Pineapple,on,10.906432151794434,False,0.060749053955078125,Segmentation mask keeps 6.1% of pixels (expected 10–95%); the isolation may be unreliable.,applied
+Kiwi_93368109,Kiwi,Pineapple 1,Pineapple,on,11.843361854553223,False,0.4925791422526042,,applied
+Fig_124481022,Fig,Pear 12,Other predicted class,on,16.573999404907227,False,0.2093108504398827,,applied
+Fig_6106161,Fig,Pear 12,Other predicted class,on,15.823630332946777,False,0.3705668071847507,,applied
+Fig_44034954,Fig,Cactus fruit green 1,Other predicted class,on,17.57143783569336,False,0.09722900390625,Segmentation mask keeps 9.7% of pixels (expected 10–95%); the isolation may be unreliable.,applied
+Strawberry_88887629,Strawberry,Pineapple 1,Pineapple,on,11.24112319946289,False,0.7146031891495601,,applied
+Strawberry_40016301,Strawberry,Strawberry 3,Strawberry,on,13.040206909179688,False,0.6755320231119791,,applied

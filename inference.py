@@ -6,9 +6,11 @@ import pandas as pd
 
 from features import describe, open_rgb
 from preprocess import prepare_input
+from ood import assess_ood
 
 
-def predict_images(estimator, clusterer, files: list[tuple[str, bytes]], preprocess_uploads: bool = False) -> tuple[pd.DataFrame, dict]:
+def predict_images(estimator, clusterer, files: list[tuple[str, bytes]], preprocess_uploads: bool = False,
+                   ood_reference: dict | None = None) -> tuple[pd.DataFrame, dict]:
     """Predict valid files together; report invalid uploads individually without crashing."""
     vectors, names, errors, preparation = [], [], {}, []
     for name, data in files:
@@ -23,6 +25,7 @@ def predict_images(estimator, clusterer, files: list[tuple[str, bytes]], preproc
     predictions = estimator.predict(X)
     probabilities = estimator.predict_proba(X)
     assignments = clusterer.predict(X)
+    distances, ood_flags = assess_ood(estimator, X, ood_reference) if ood_reference is not None else (None, None)
     classes = np.asarray(estimator.classes_)
     rows = []
     for i, name in enumerate(names):
@@ -33,6 +36,11 @@ def predict_images(estimator, clusterer, files: list[tuple[str, bytes]], preproc
                      "cluster": int(assignments[i]),
                      "preprocessing": preparation[i]["status"],
                      "preprocessing_note": preparation[i]["message"],
+                     "mask_fraction": preparation[i].get("foreground_fraction"),
+                     "mask_warning": preparation[i].get("mask_warning"),
+                     "ood_distance": float(distances[i]) if distances is not None else None,
+                     "ood_threshold": float(ood_reference["threshold"]) if ood_reference is not None else None,
+                     "out_of_distribution": bool(ood_flags[i]) if ood_flags is not None else False,
                      **{f"top_{j + 1}_class": str(classes[k]) for j, k in enumerate(top)},
                      **{f"top_{j + 1}_probability": float(probabilities[i, k]) for j, k in enumerate(top)}})
     return pd.DataFrame(rows), errors

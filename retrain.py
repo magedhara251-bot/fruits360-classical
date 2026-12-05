@@ -14,7 +14,6 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
-from joblib import Memory
 from threadpoolctl import threadpool_limits
 
 from config import ARTIFACTS, NEW_IMAGES, PHONE_HOLDOUT
@@ -92,6 +91,12 @@ def retrain_best(artifacts: Path = ARTIFACTS, new_folder: Path = NEW_IMAGES,
                 protected = set(pd.read_csv(official_manifest, usecols=["sha256"]).sha256)
                 if new.sha256.isin(protected).any():
                     raise ValueError("New images contain an official Test file. Remove that training copy to keep Test separate.")
+            from config import ROOT
+            web_sources = ROOT / "data/web_holdout/SOURCES.csv"
+            if web_sources.exists():
+                protected_web = set(pd.read_csv(web_sources).download_sha256)
+                if new.sha256.isin(protected_web).any():
+                    raise ValueError("New Training images contain a protected web-test photo; remove that copy. Web photos are testing only.")
             needed = ["final_features.npy", "final_thumbnails.npy", "final_hashes.npy"]
             if not all((artifacts / file).is_file() for file in needed):
                 raise ValueError("The baseline feature cache is missing. Run python train.py --data data/fruits-360 first to rebuild the local .npy arrays before retraining. GitHub excludes these large rebuildable caches.")
@@ -122,10 +127,33 @@ def retrain_best(artifacts: Path = ARTIFACTS, new_folder: Path = NEW_IMAGES,
             dev_ids, val_ids = outer[0]
             dev = table.iloc[dev_ids].reset_index(drop=True)
             cv, cv_audits = grouped_folds(dev, thumbs[dev_ids], hashes[dev_ids], 3)
-            template = clone(fitted_pipeline(old["estimator"])).set_params(memory=Memory(artifacts / ".retrain_cache" / "pipeline", verbose=0))
+            # These few model fits use different parent subsets. Caching their
+            # full matrices adds little reuse and can exceed Windows path limits.
+            # Raw descriptors and the augmentation bank remain cached as .npy.
+            template = clone(fitted_pipeline(old["estimator"])).set_params(memory=None)
+            policy = old.get("training_policy", {})
+            augmented_bank = None
+            if policy.get("augment_copies", 0):
+                from augmentation import build_bank
+                from augmented_model import AugmentedTrainingClassifier
+                previous_path = Path(policy["bank_path"])
+                if not previous_path.is_file():
+                    raise ValueError("This model uses training augmentation, but its source augmentation cache is missing. Run the augmented train.py command using the original Training folder to rebuild it before Retrain.")
+                report("Reusing baseline augmentations and generating five views for each new Training image ...")
+                augmented_bank, _ = build_bank(table, X, artifacts / ".retrain_cache" / "augmentation",
+                    copies=policy["augment_copies"], background_folder=Path(policy["backgrounds_dir"]) if policy.get("backgrounds_dir") else None,
+                    previous_bank=previous_path, previous_table=base)
+                wrapped_template = AugmentedTrainingClassifier(template, str(augmented_bank))
+
+            def fit_rows(ids, labels, folds):
+                """Preserve fit-only parent expansion for the updated model and control."""
+                if augmented_bank is not None:
+                    return refit_model(name, wrapped_template, np.asarray(ids)[:, None], labels, folds)
+                return refit_model(name, template, X[ids], labels, folds)
+
             report("Measuring new grouped validation performance with unchanged hyperparameters ...")
             t = perf_counter()
-            candidate = refit_model(name, template, X[dev_ids], dev.label.to_numpy(), cv)
+            candidate = fit_rows(dev_ids, dev.label.to_numpy(), cv)
             candidate_seconds = perf_counter() - t
             val_metrics = metrics(table.iloc[val_ids].label, candidate.predict(X[val_ids]), labels=classes)
             train_metrics = metrics(dev.label, candidate.predict(X[dev_ids]), labels=classes)
@@ -135,17 +163,26 @@ def retrain_best(artifacts: Path = ARTIFACTS, new_folder: Path = NEW_IMAGES,
             control_ids, control_purge = purge_split(table, thumbs, hashes, control_ids, val_ids)
             control_table = table.iloc[control_ids].reset_index(drop=True)
             control_cv, _ = grouped_folds(control_table, thumbs[control_ids], hashes[control_ids], 3)
-            control = refit_model(name, template, X[control_ids], control_table.label.to_numpy(), control_cv)
+            control = fit_rows(control_ids, control_table.label.to_numpy(), control_cv)
             control_metrics = metrics(table.iloc[val_ids].label, control.predict(X[val_ids]), labels=classes)
             report("Refitting on all baseline and new training images ...")
             final_cv, final_audits = grouped_folds(table, thumbs, hashes, 3)
-            t = perf_counter(); updated = refit_model(name, template, X, table.label.to_numpy(), final_cv)
+            t = perf_counter(); updated = fit_rows(np.arange(len(table)), table.label.to_numpy(), final_cv)
             fit_seconds = perf_counter() - t
             version = datetime.now(timezone.utc).strftime("retrain_%Y%m%dT%H%M%S_%fZ")
             run_dir = artifacts / "retraining" / version; run_dir.mkdir(parents=True)
             new_bundle = {**old, "estimator": updated, "version": version,
                           "prototypes": prototypes(updated, X, table,
                               fallback_previews={p["class"]: p["preview"] for p in old["prototypes"]}), "training_rows": len(table)}
+            from ood import fit_ood_reference
+            if augmented_bank is not None:
+                bank_values = np.load(augmented_bank, mmap_mode="r", allow_pickle=False)
+                new_bundle["ood"] = fit_ood_reference(updated, bank_values.reshape(-1, X.shape[1]),
+                    np.repeat(table.label.to_numpy(), bank_values.shape[1]))
+                new_bundle["training_policy"] = {**policy, "bank_path": str(augmented_bank)}
+                new_bundle["effective_training_rows"] = len(table) * bank_values.shape[1]
+            else:
+                new_bundle["ood"] = fit_ood_reference(updated, X, table.label.to_numpy())
             # Freeze updated model before independent monitoring reports. No metric
             # below decides hyperparameters, whether to promote, or when to retrain.
             phone_result = evaluate_phone(updated, phone_folder, classes, run_dir)
@@ -167,6 +204,8 @@ def retrain_best(artifacts: Path = ARTIFACTS, new_folder: Path = NEW_IMAGES,
             joblib.dump(new_bundle, pending, compress=3)
             result = {"version": version, "model": name, "new_unique_images": added,
                       "total_training_images": len(table), "development_after_purge": len(dev),
+                      "effective_training_rows": new_bundle.get("effective_training_rows", len(table)),
+                      "augmentation_copies_per_parent": policy.get("augment_copies", 0),
                       "validation_images": len(val_ids), "validation_metrics": val_metrics,
                       "training_metrics": train_metrics, "baseline_refit_control_metrics": control_metrics,
                       "control_note": "Same grouped validation set; baseline control is refitted without new training images, excluding validation and its duplicates.",

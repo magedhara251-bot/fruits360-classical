@@ -1,30 +1,64 @@
 {
-  "best_model": "SVM",
-  "recommendation": "SVM is within 0.002 macro F1 of the best held-out validation score (0.9371) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.",
+  "best_model": "KNN",
+  "recommendation": "KNN is within 0.002 macro F1 of the best held-out validation score (0.8927) and has the lowest measured prediction latency in that band. Official Test results were not available when this choice was frozen.",
   "sample_sizes": {
     "classes": 50,
     "training_images_audited": 29125,
     "readable_training_images": 29125,
-    "ambiguous_training_filenames_excluded": 1,
     "corrupt_training_images": 0,
+    "ambiguous_training_filenames_excluded": 1,
     "tuning_pool": 7500,
     "tuning_target_per_class": 150,
     "development_after_purge": 5278,
+    "development_effective_rows": 31668,
     "held_out_validation": 1505,
     "final_training_subset": 19840,
     "final_target_per_class": 400,
-    "feature_extraction_or_cache_seconds": 102.29531880002469,
+    "final_training_effective_rows": 119040,
+    "feature_extraction_or_cache_seconds": 0.8451301000022795,
     "official_test_readable": 9702,
     "official_test_corrupt": 0
   },
+  "augmentation": {
+    "version": "shared-mask-bg-hue15-sv25-blur1.5-scale40-100-v1",
+    "feature_version": "hsv8x4x4-hog32-rgb8-v1",
+    "copies": 5,
+    "sources": [
+      {
+        "name": "skimage.data.grass",
+        "sha256": "c7ca5c984d6b5a2787506e70a42bcac22b164b00e8e1cf9e06cf76b8110c5734",
+        "license": "CC0",
+        "source": "https://scikit-image.org/docs/stable/api/skimage.data.html"
+      },
+      {
+        "name": "skimage.data.gravel",
+        "sha256": "e73bd88250cbfd7f96f232357ecad0d2302252483457337f5cf79d2c5b82227a",
+        "license": "CC0",
+        "source": "https://scikit-image.org/docs/stable/api/skimage.data.html"
+      }
+    ],
+    "seed": 42,
+    "fingerprint": "d846f5ccfaacb94509c71ffdd34ec9a00eed582b17c5f61329e2bb321494b5fc",
+    "parent_images": 19840,
+    "augmented_copies": 99200,
+    "effective_training_rows": 119040,
+    "mask_fallback_parents": 0,
+    "bank_path": "C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\feature_cache\\augmentation\\augmented_d846f5ccfaacb945.npy",
+    "shape": [
+      19840,
+      6,
+      644
+    ],
+    "leakage_rule": "fit() expands only the source-parent IDs present in its own purged Training fold; validation sees originals only.",
+    "generation_or_cache_seconds": 360.0896911999989
+  },
   "clustering": {
-    "adjusted_rand_index": 0.39881425583428454,
-    "silhouette": 0.22891020774841309,
+    "adjusted_rand_index": 0.18797008918108318,
+    "silhouette": 0.13197503983974457,
     "silhouette_sample_size": 2500,
-    "observed_clusters": 50,
-    "fit_seconds": 3.1081314999610186,
-    "requested_clusters": 50,
-    "interpretation": "Cluster IDs are arbitrary; ARI compares partitions without relabeling. K equals the configured class count, not a tuned Test optimum."
+    "observed_clusters": 23,
+    "fit_seconds": 21.343920300001628,
+    "requested_clusters": 50
   },
   "official_overlap_audit": {
     "test_rows_with_exact_training_bytes": 0,
@@ -48,14 +82,71 @@
         "metrics": null
       }
     },
-    "note": "Add your own phone photos under phone_holdout/<exact class name>/. No score is fabricated.",
-    "model_version": "baseline"
+    "note": "Add your own phone photos under phone_holdout/<exact class name>/. No score is fabricated."
   },
-  "curve_parameter": "model__C",
-  "total_seconds": 308.808563800063,
-  "probability_note": "SVM uses sigmoid calibration on purged group folds. Other model probabilities are uncalibrated. No score is a guarantee.",
+  "curve_parameter": "estimator__model__n_neighbors",
+  "total_seconds": 1178.1475413999979,
   "data_root": "C:\\Users\\zara2\\Documents\\Codex\\2026-12-04\\you-are-a-senior-ml-engineer\\work\\kaggle-fruits-50",
   "feature_version": "hsv8x4x4-hog32-rgb8-v1",
   "seed": 42,
-  "scope": "50 selected classes; tuning sample and larger final sample from Training only. Official Test is reported once after selection."
+  "probability_note": "SVM calibration holds out original parent groups; their augmentations never enter fitting for that fold.",
+  "scope": "Identical parent splits; five augmentations per fitting source; frozen hyperparameters. Repeated official Test monitoring, not a new untouched test.",
+  "model_version": "augmented_v1_20261205T164407",
+  "web_holdout": {
+    "status": "evaluated",
+    "dataset_kind": "web photos, not phone photos",
+    "images": 40,
+    "types": [
+      "Kiwi",
+      "Pineapple",
+      "Strawberry",
+      "Pomegranate",
+      "Fig",
+      "Avocado",
+      "Orange",
+      "Plum"
+    ],
+    "images_per_type": {
+      "Avocado": 5,
+      "Fig": 5,
+      "Kiwi": 5,
+      "Orange": 5,
+      "Pineapple": 5,
+      "Plum": 5,
+      "Pomegranate": 5,
+      "Strawberry": 5
+    },
+    "label_granularity": "type-level; numbered Fruits-360 varieties cannot be verified in these web photographs",
+    "mapping_rule": "Map the unchanged 50-class prediction to its fruit type. All other predicted types count as errors.",
+    "model": "KNN",
+    "model_version": "augmented_v1_20261205T164407",
+    "model_sha256": "f7488de5d2b4aae9febfa2fa54f2b88d3ff1064edf9b1125e4823bad9fcaa281",
+    "source_manifest_sha256": "1bb8e4aaa4c2d736d2a22abd32272359b9fd27526c4da89d2ae4d88803602913",
+    "comparison": [
+      {
+        "preprocessing": "off",
+        "images": 40,
+        "accuracy": 0.075,
+        "precision_macro": 0.11160714285714285,
+        "recall_macro": 0.07500000000000001,
+        "f1_macro": 0.08432539682539682,
+        "ood_warnings": 0,
+        "mask_warnings": 0,
+        "original_image_fallbacks": 0
+      },
+      {
+        "preprocessing": "on",
+        "images": 40,
+        "accuracy": 0.075,
+        "precision_macro": 0.049999999999999996,
+        "recall_macro": 0.07500000000000001,
+        "f1_macro": 0.05795454545454545,
+        "ood_warnings": 0,
+        "mask_warnings": 6,
+        "original_image_fallbacks": 0
+      }
+    ],
+    "independence": "Collected and visually selected after model fitting; frozen before predictions; never used for tuning, training or augmentation backgrounds.",
+    "limitations": "Small curated sample, not a random real-world benchmark. Do not tune using these results. No phone-photo score is claimed."
+  }
 }

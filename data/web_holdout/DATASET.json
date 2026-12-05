@@ -1,0 +1,19 @@
+{
+  "role": "test_only",
+  "images": 40,
+  "types": [
+    "Kiwi",
+    "Pineapple",
+    "Strawberry",
+    "Pomegranate",
+    "Fig",
+    "Avocado",
+    "Orange",
+    "Plum"
+  ],
+  "five_per_type": true,
+  "sources_sha256": "1bb8e4aaa4c2d736d2a22abd32272359b9fd27526c4da89d2ae4d88803602913",
+  "frozen_before_evaluation": true,
+  "label_granularity": "fruit type, not Fruits-360 numbered variety",
+  "exclusions": "Never use these files as training data, augmentation backgrounds, or tuning data"
+}

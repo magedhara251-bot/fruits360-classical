@@ -16,6 +16,7 @@ from config import ARTIFACTS, NEW_IMAGES, PHONE_HOLDOUT
 from features import open_rgb
 from inference import predict_images
 from preprocess import prepare_input
+from ood import OOD_MESSAGE
 from retrain import retrain_best
 
 st.set_page_config(page_title="FruitLab · Pattern Recognition", page_icon="🍐", layout="wide", initial_sidebar_state="expanded")
@@ -54,9 +55,15 @@ def resources(signature: tuple):
     return bundle, clusterer, comparison, summary
 
 
-@st.cache_resource(show_spinner=False)
+@st.cache_resource(show_spinner=False, max_entries=1)
 def other_model(path: str, stamp: int):
     """Load one alternative baseline classifier on demand."""
+    return joblib.load(path)
+
+
+@st.cache_resource(show_spinner=False)
+def ood_models(path: str, stamp: int):
+    """Load per-model references in each estimator's own frozen PCA space."""
     return joblib.load(path)
 
 
@@ -137,18 +144,31 @@ else:
     model_path = ARTIFACTS / "models" / f"{choice.replace(' ', '_')}.joblib"
     estimator = other_model(str(model_path), model_path.stat().st_mtime_ns)
 selected_row = comparison.loc[comparison.model == choice].iloc[0]
+ood_file = ARTIFACTS / "ood_references.joblib"
+ood_reference = bundle.get("ood") if choice == bundle["name"] else None
+if ood_reference is None and ood_file.exists():
+    ood_reference = ood_models(str(ood_file), ood_file.stat().st_mtime_ns).get(choice)
+experiment = "augmented" if summary.get("augmentation") else "baseline"
 
 st.markdown(f'<div class="hero"><div class="eyebrow">Classical machine learning, made visible</div><h1>A fresh look at recognition.</h1><p>Explore fruit predictions, compare models, and discover structure in handcrafted features.</p><span class="pill">{len(classes)} SELECTED CLASSES</span><span class="pill">644 HANDCRAFTED FEATURES</span><span class="pill">GROUP-AWARE EVALUATION</span></div>', unsafe_allow_html=True)
 
 a, b, c, d = st.columns(4)
-a.metric("Validation macro F1 · baseline", f"{selected_row.validation_f1_macro:.1%}")
-b.metric("Official test accuracy · baseline", f"{selected_row.test_accuracy:.1%}")
-c.metric("Final training examples · baseline", f"{summary['sample_sizes']['final_training_subset']:,}")
-d.metric("Final fit time · baseline", f"{selected_row.final_fit_seconds:.1f} s")
+a.metric(f"Validation macro F1 · {experiment}", f"{selected_row.validation_f1_macro:.1%}")
+b.metric(f"Official test accuracy · {experiment}", f"{selected_row.test_accuracy:.1%}")
+c.metric(f"Fitting examples · {experiment}", f"{summary['sample_sizes'].get('final_training_effective_rows', summary['sample_sizes']['final_training_subset']):,}")
+d.metric(f"Final fit time · {experiment}", f"{selected_row.final_fit_seconds:.1f} s")
+if summary.get("augmentation"):
+    st.caption(f"{summary['sample_sizes']['final_training_subset']:,} source images plus {summary['augmentation']['augmented_copies']:,} source-linked augmentations. Held-out validation images are original photographs.")
 st.write("")
 prediction_tab, comparison_tab, clustering_tab = st.tabs(["◉  Prediction", "▥  Model Comparison", "⠿  Clustering"])
 
 with prediction_tab:
+    current_web = ARTIFACTS / "web_holdout_current.json"
+    if current_web.exists():
+        web_note = json.loads(current_web.read_text())
+        if web_note.get("model_version") == bundle["version"]:
+            paired_web = {row["preprocessing"]: row for row in web_note["comparison"]}
+            st.info(f"Independent web-photo benchmark ({web_note['images']} images): {paired_web['off']['accuracy']:.1%} accuracy with isolation off; {paired_web['on']['accuracy']:.1%} with it on. These are web photos, not phone photos. Probabilities and the PCA-distance check do not guarantee a correct real-world prediction.")
     left, right = st.columns([1.05, 1.45], gap="large")
     with left:
         st.subheader("Meet your next prediction")
@@ -167,7 +187,8 @@ with prediction_tab:
             files = [(f"Training example · {demo_class}", buffer.getvalue())]
             st.caption("This is a training example for demonstration; it does not measure generalization.")
         with st.spinner("Extracting handcrafted features…"):
-            predictions, errors = predict_images(estimator, clusterer, files, preprocess_uploads=use_preprocessing)
+            predictions, errors = predict_images(estimator, clusterer, files, preprocess_uploads=use_preprocessing,
+                                                 ood_reference=ood_reference)
         for file, error in errors.items():
             st.warning(f"{file}: {error}")
         if not predictions.empty:
@@ -180,6 +201,8 @@ with prediction_tab:
                 before.image(original, caption="Original upload", width="stretch")
                 after.image(processed, caption="Processed input" if use_preprocessing else "Model input · preprocessing off", width="stretch")
                 if use_preprocessing:
+                    if processing.get("mask_warning"):
+                        st.warning(processing["mask_warning"])
                     if processing["status"] == "fallback":
                         st.warning(processing["message"])
                     else:
@@ -192,6 +215,9 @@ with prediction_tab:
             prediction = predictions.loc[predictions.file == selected_name].iloc[0]
             st.caption(f"PREDICTED WITH {choice.upper()}")
             st.subheader(prediction.prediction)
+            if uploads and bool(prediction.out_of_distribution):
+                st.warning(OOD_MESSAGE)
+                st.caption(f"PCA distance to nearest class prototype: {prediction.ood_distance:.2f}; Training-only 99th-percentile cutoff: {prediction.ood_threshold:.2f}.")
             m1, m2 = st.columns(2)
             m1.metric("Model probability", f"{prediction.confidence:.1%}")
             m2.metric("K-means cluster", f"#{int(prediction.cluster):02d}")
@@ -200,6 +226,8 @@ with prediction_tab:
             st.caption("SVM probabilities use grouped out-of-fold sigmoid calibration; other models are uncalibrated. Probability is not a guarantee.")
             with st.expander("Why this prediction?", expanded=False):
                 st.write("The model combines color distribution, local edge patterns, and a small RGB image. The reference below is a real training example from the predicted class.")
+                if ood_reference is not None:
+                    st.caption(f"OOD check: nearest-prototype distance {prediction.ood_distance:.2f}, cutoff {prediction.ood_threshold:.2f}. This cutoff uses Training images and their augmentations only; an in-range distance does not guarantee the label is correct.")
                 prototype = next((p for p in bundle["prototypes"] if p["class"] == prediction.prediction), None)
                 if prototype:
                     ref = prototype.get("preview")
@@ -218,7 +246,10 @@ with prediction_tab:
 
 with comparison_tab:
     st.subheader("Four models. One consistent evaluation.")
-    st.caption("Train/validation use the development fit. Official Test uses the larger final fit. Recommendation was frozen before opening Test.")
+    if summary.get("augmentation"):
+        st.caption("Train/validation score original images from the unchanged parent groups. Final models fit originals plus augmentations. Official Test is repeated monitoring; web photos never select settings or the recommended model.")
+    else:
+        st.caption("Train/validation use the development fit. Official Test uses the larger final fit. Recommendation was frozen before opening Test.")
     chart_data = comparison.melt(id_vars="model", value_vars=["train_f1_macro", "validation_f1_macro", "test_f1_macro"], var_name="Split", value_name="Macro F1")
     fig = px.bar(chart_data, x="model", y="Macro F1", color="Split", barmode="group",
                  color_discrete_sequence=["#a1b0c3", "#0d9488", "#6366f1"])
@@ -228,13 +259,20 @@ with comparison_tab:
     columns = ["model", "cv_f1_macro", "train_f1_macro", "validation_f1_macro", "test_accuracy", "test_precision_macro", "test_recall_macro", "test_f1_macro", "search_seconds", "final_fit_seconds", "test_predict_seconds", "diagnosis"]
     st.dataframe(comparison[columns].style.format({c: "{:.3f}" for c in columns if c not in ("model", "diagnosis")}), hide_index=True, width="stretch")
     st.success(summary["recommendation"])
+    if (ARTIFACTS / "augmentation_ablation.csv").exists():
+        st.write("**Training augmentation comparison on identical held-out parents**")
+        st.dataframe(pd.read_csv(ARTIFACTS / "augmentation_ablation.csv"), hide_index=True, width="stretch")
+        st.caption("Synthetic stress images are generated from held-out parent photographs. They are not real phone photos and do not establish phone-camera accuracy.")
+        if (ARTIFACTS / "augmentation_examples.png").exists():
+            with st.expander("See Training augmentation examples"):
+                st.image(str(ARTIFACTS / "augmentation_examples.png"), caption="Each row: original source, then its five augmentations. All copies share their source's split.")
     with st.expander("Overfitting and underfitting diagnoses"):
         st.caption("Overfitting: train minus validation macro F1 ≥ 0.08. Underfitting: both below 0.70. These are classroom rules, not significance tests.")
         st.dataframe(comparison[["model", "train_validation_gap", "diagnosis", "suggested_fix"]], hide_index=True, width="stretch")
     dl1, dl2 = st.columns(2)
     dl1.download_button("Export comparison · CSV", comparison.to_csv(index=False), "model_comparison.csv", "text/csv", width="stretch")
     dl2.download_button("Export run summary · JSON", json.dumps(summary, indent=2), "run_summary.json", "application/json", width="stretch")
-    sub1, sub2, sub3 = st.tabs(["Learning & validation", "Feature importance", "Data & phone holdout"])
+    sub1, sub2, sub3 = st.tabs(["Learning & validation", "Feature importance", "Data & external tests"])
     with sub1:
         ca, cb = st.columns(2)
         ca.image(str(ARTIFACTS / "learning_curve.png"), width="stretch")
@@ -266,6 +304,21 @@ with comparison_tab:
                                        "Accuracy": ["Not provided", "Not provided"], "Macro F1": ["Not provided", "Not provided"]}),
                          hide_index=True, width="stretch")
         st.code("python score_phone.py", language="bash")
+        web_path = ARTIFACTS / "web_holdout_current.json"
+        if web_path.exists():
+            web = json.loads(web_path.read_text())
+            st.write("**Independent WEB PHOTOS — not phone photos**")
+            if web.get("model_version") == bundle["version"]:
+                st.caption(f"{web['images']} openly licensed photos; five per clear fruit type. Scores are type-level, not numbered-variety accuracy.")
+                st.dataframe(pd.DataFrame(web["comparison"]), hide_index=True, width="stretch")
+                st.caption(web["independence"])
+                st.caption(web["limitations"])
+                st.download_button("Download web-photo results", pd.DataFrame(web["comparison"]).to_csv(index=False), "web_photo_comparison.csv", "text/csv")
+                sources = ARTIFACTS.parent / "data/web_holdout/SOURCES.csv"
+                if sources.exists():
+                    st.download_button("Download photo sources and licenses", sources.read_bytes(), "web_photo_sources_and_licenses.csv", "text/csv")
+            else:
+                st.info("The web report belongs to a previous model version. Run python score_web.py to score this frozen cohort with the deployed model; do not use it to tune the model.")
         st.write("**Official split overlap audit**")
         st.json(summary["official_overlap_audit"])
         st.caption("Internal splits exclude measured overlaps. The supplied official Test can contain related capture sequences; results do not establish unseen-specimen accuracy.")
