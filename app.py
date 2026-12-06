@@ -11,7 +11,7 @@ import streamlit as st
 
 from config import ARTIFACTS, ROOT, PROJECT_NAME, COURSE_NAME, TEAM_NAMES
 from dashboard_ui import (comparison_plot, comparison_table_html, current_cluster_point, curve_plot,
-                          clustering_plot, image_html, probabilities_plot, public_message, result_card)
+                          clustering_plot, image_html, probabilities_plot, public_message)
 from demo_data import official_test_catalog, random_test_image
 from features import open_rgb
 from inference import predict_images
@@ -21,8 +21,8 @@ from retrain import retrain_best
 
 st.set_page_config(page_title=PROJECT_NAME, page_icon=":material/nutrition:", layout="wide", initial_sidebar_state="expanded")
 st.markdown("<style>" + (ROOT / "assets/styles.css").read_text(encoding="utf-8") + "</style>", unsafe_allow_html=True)
-team_line = " · ".join(TEAM_NAMES)
-st.markdown(f'<header class="project-header"><h1>{escape(PROJECT_NAME)}</h1><p>{escape(COURSE_NAME)} · Course project</p><p class="team-names" lang="ar" dir="rtl">{escape(team_line)}</p></header>', unsafe_allow_html=True)
+team_line = " • ".join(f'<span class="team-member">{escape(name)}</span>' for name in TEAM_NAMES)
+st.markdown(f'<header class="project-header"><h1>{escape(PROJECT_NAME)}</h1><p class="course-line">{escape(COURSE_NAME)} · Course project</p><div class="team-names" lang="ar" dir="rtl">{team_line}</div></header>', unsafe_allow_html=True)
 
 
 @st.cache_resource(show_spinner=False)
@@ -131,82 +131,100 @@ predictions = pd.DataFrame()
 selected_prediction = None
 selected_point = None
 processed_image = None
+web_path = ARTIFACTS / "web_holdout_current.json"
+benchmark_note = None
+if web_path.exists():
+    web = json.loads(web_path.read_text())
+    if web.get("model_version") == bundle["version"]:
+        modes = {row["preprocessing"]: row for row in web["comparison"]}
+        benchmark_note = f'Real-photo limitation: {modes["off"]["accuracy"]:.1%} accuracy with isolation off and {modes["on"]["accuracy"]:.1%} with it on across {web["images"]} independent web photos. These are not phone-photo results.'
 
 with prediction_tab:
-    left, right = st.columns(2, gap="large")
-    with left:
-        catalog_paths = [ARTIFACTS / "test_manifest.csv", ROOT / "data/test_samples/index.json"]
-        catalog_signature = tuple(path.stat().st_mtime_ns if path.exists() else 0 for path in catalog_paths)
-        catalog = test_catalog(catalog_signature, tuple(classes))
+    catalog_paths = [ARTIFACTS / "test_manifest.csv", ROOT / "data/test_samples/index.json"]
+    catalog_signature = tuple(path.stat().st_mtime_ns if path.exists() else 0 for path in catalog_paths)
+    catalog = test_catalog(catalog_signature, tuple(classes))
 
-        def load_test():
-            """Replace the active input with a verified official Test image and reset uploads."""
-            try:
-                previous = st.session_state.get("test_image", {}).get("relative_path")
-                st.session_state["test_image"] = random_test_image(catalog, previous)
-                st.session_state["upload_generation"] = st.session_state.get("upload_generation", 0) + 1
-                st.session_state["preprocess_uploads"] = False
-                st.session_state.pop("input_error", None)
-            except (ValueError, OSError) as exc:
-                st.session_state["input_error"] = public_message(exc)
+    def load_test():
+        """Replace the active input with a verified official Test image and reset uploads."""
+        try:
+            previous = st.session_state.get("test_image", {}).get("relative_path")
+            st.session_state["test_image"] = random_test_image(catalog, previous)
+            st.session_state["upload_generation"] = st.session_state.get("upload_generation", 0) + 1
+            st.session_state["preprocess_uploads"] = False
+            st.session_state.pop("input_error", None)
+        except (ValueError, OSError) as exc:
+            st.session_state["input_error"] = public_message(exc)
 
-        st.button("Load a random Test image", on_click=load_test, width="stretch", type="secondary", disabled=not bool(catalog))
-        if not catalog:
-            st.caption("Restore the official dataset or bundled Test samples to enable this button.")
-        if st.session_state.get("input_error"):
-            st.warning(st.session_state["input_error"])
+    upload_controls, image_controls = st.columns(2, gap="large")
+    with upload_controls:
         uploads = st.file_uploader("Upload images", type=["jpg", "jpeg", "png", "webp"], accept_multiple_files=True,
                                    key=f"uploads_{st.session_state.get('upload_generation', 0)}",
                                    help="Upload one image or a batch. Loading a Test image clears this selection.")
-        if uploads:
-            st.session_state.pop("test_image", None)
-            files = [(f"{i + 1:02d} · {file.name}", file.getvalue()) for i, file in enumerate(uploads)]
-            true_class, input_source = None, "Uploaded image"
-        elif st.session_state.get("test_image"):
-            sample = st.session_state["test_image"]
-            files = [(sample["name"], sample["data"])]
-            true_class, input_source = sample["label"], "Official Test image"
-        else:
-            files = []
-            true_class, input_source = None, ""
+    if uploads:
+        st.session_state.pop("test_image", None)
+        files = [(f"{i + 1:02d} · {file.name}", file.getvalue()) for i, file in enumerate(uploads)]
+        true_class, input_source = None, "Uploaded image"
+    elif st.session_state.get("test_image"):
+        sample = st.session_state["test_image"]
+        files = [(sample["name"], sample["data"])]
+        true_class, input_source = sample["label"], "Official Test image"
+    else:
+        files = []
+        true_class, input_source = None, ""
+    with image_controls:
+        st.button("Load a random Test image", on_click=load_test, width="stretch", type="secondary", disabled=not bool(catalog))
         use_preprocessing = st.toggle("Isolate fruit before prediction", key="preprocess_uploads", disabled=not bool(files),
             help="Classical GrabCut segmentation, a tight crop, white background and square padding.")
-        if files:
-            with st.spinner("Extracting features and predicting"):
-                predictions, errors = predict_images(estimator, clusterer, files, preprocess_uploads=use_preprocessing,
-                                                     ood_reference=ood_reference)
-            for file, error in errors.items():
-                st.warning(public_message(f"{file}: {error}"))
-            if not predictions.empty:
-                selected_name = st.selectbox("Preview image", predictions.file.tolist()) if len(predictions) > 1 else predictions.iloc[0]["file"]
-                selected_prediction = predictions.loc[predictions.file == selected_name].iloc[0]
-                original = open_rgb(dict(files)[selected_name])
-                processed_image, processing = prepare_input(original, enabled=use_preprocessing)
-                selected_point = current_cluster_point(clusterer, processed_image)
-                if use_preprocessing:
-                    before, after = st.columns(2)
-                    before.markdown(image_html(original, "Original image", paired=True), unsafe_allow_html=True)
-                    after.markdown(image_html(processed_image, "Processed image", paired=True), unsafe_allow_html=True)
-                else:
-                    st.markdown(image_html(original, input_source), unsafe_allow_html=True)
-                st.caption(f"{input_source} · {selected_name}")
-                if true_class:
-                    st.caption("Read-only demonstration from the official Test split. This image never updates the model.")
+        if not catalog:
+            st.caption("Restore the official dataset or bundled Test samples to enable the button.")
+    if st.session_state.get("input_error"):
+        st.warning(st.session_state["input_error"])
+    if files:
+        with st.spinner("Extracting features and predicting"):
+            predictions, errors = predict_images(estimator, clusterer, files, preprocess_uploads=use_preprocessing,
+                                                 ood_reference=ood_reference)
+        for file, error in errors.items():
+            st.warning(public_message(f"{file}: {error}"))
+        if not predictions.empty:
+            selected_name = st.selectbox("Preview image", predictions.file.tolist()) if len(predictions) > 1 else predictions.iloc[0]["file"]
+            selected_prediction = predictions.loc[predictions.file == selected_name].iloc[0]
+            original = open_rgb(dict(files)[selected_name])
+            processed_image, processing = prepare_input(original, enabled=use_preprocessing)
+            selected_point = current_cluster_point(clusterer, processed_image)
+
+    left, right = st.columns(2, gap="large")
+    with left:
+        if selected_prediction is not None:
+            if use_preprocessing:
+                before, after = st.columns(2)
+                before.markdown(image_html(original, "Original image", paired=True), unsafe_allow_html=True)
+                after.markdown(image_html(processed_image, "Processed image", paired=True), unsafe_allow_html=True)
+            else:
+                st.markdown(image_html(original, input_source), unsafe_allow_html=True)
+            st.caption(f"{input_source} · {selected_name}")
+            if true_class:
+                st.caption("Official Test demonstration. This image never updates the model.")
         else:
-            st.markdown('<div class="empty-preview">Upload an image or load one from the official Test split.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="empty-preview">Upload a fruit photo or load a Test image.</div>', unsafe_allow_html=True)
     with right:
         if selected_prediction is not None:
             prediction = selected_prediction
             if true_class:
                 matches = prediction.prediction == true_class
-                truth_note = f'True class: <strong>{escape(true_class)}</strong><br><span class="{"match-status" if matches else "mismatch-status"}">{"Matches true class" if matches else "Does not match true class"}</span>'
+                truth_note = f'True class: <strong>{escape(true_class)}</strong> · <span class="{"match-status" if matches else "mismatch-status"}">{"Match" if matches else "Mismatch"}</span>'
             else:
                 truth_note = "True class not supplied"
-            r1, r2 = st.columns(2)
-            r1.markdown(result_card("Prediction", prediction.prediction, truth_note), unsafe_allow_html=True)
-            r2.markdown(result_card("Confidence", f"{prediction.confidence:.1%}", f"Model probability · {escape(choice)}"), unsafe_allow_html=True)
-            st.markdown("**Top 3 classes**")
-            st.plotly_chart(probabilities_plot(prediction), width="stretch", config={"displayModeBar": False})
+            with st.container(key="prediction_panel"):
+                st.markdown(f'<div class="prediction-summary"><div class="prediction-heading"><div><div class="card-label">Prediction</div><div class="card-value">{escape(prediction.prediction)}</div></div><div><div class="card-label">Confidence</div><div class="card-value confidence-value">{prediction.confidence:.1%}</div></div></div><div class="card-note">{truth_note}</div></div>', unsafe_allow_html=True)
+                chart = probabilities_plot(prediction)
+                chart.update_layout(height=180, title=dict(text="Top 3 classes", font=dict(size=12)),
+                                    margin=dict(l=0, r=36, t=26, b=24), font_size=11)
+                st.plotly_chart(chart, width="stretch", config={"displayModeBar": False})
+        else:
+            st.markdown('<div class="empty-result">Prediction and confidence will appear here.</div>', unsafe_allow_html=True)
+        if benchmark_note:
+            st.markdown(f'<div class="benchmark-note">{escape(benchmark_note)}</div>', unsafe_allow_html=True)
+        if selected_prediction is not None:
             st.caption(f"K-means cluster {int(prediction.cluster)} · Model: {choice}. Probabilities are not accuracy guarantees.")
             if bool(prediction.out_of_distribution):
                 st.warning(OOD_MESSAGE)
@@ -223,19 +241,11 @@ with prediction_tab:
                 reference = next((item for item in bundle["prototypes"] if item["class"] == prediction.prediction), None)
                 if reference and reference.get("preview") is not None:
                     st.image(reference["preview"], caption="Training reference for predicted class", width=130)
-        else:
-            st.markdown('<div class="empty-result">The predicted class, probability and top three results appear here after an image is loaded.</div>', unsafe_allow_html=True)
     if len(predictions) > 1:
         st.subheader("Batch results")
         st.dataframe(predictions[["file", "prediction", "confidence", "cluster", "out_of_distribution"]], hide_index=True, width="stretch",
                      column_config={"confidence": st.column_config.ProgressColumn("Probability", min_value=0, max_value=1, format="percent")})
         st.download_button("Download batch predictions · CSV", predictions.to_csv(index=False), "batch_predictions.csv", "text/csv")
-    web_path = ARTIFACTS / "web_holdout_current.json"
-    if web_path.exists():
-        web = json.loads(web_path.read_text())
-        if web.get("model_version") == bundle["version"]:
-            modes = {row["preprocessing"]: row for row in web["comparison"]}
-            st.markdown(f'<div class="benchmark-note">Real-photo limitation: the recommended model scored {modes["off"]["accuracy"]:.1%} with isolation off and {modes["on"]["accuracy"]:.1%} with it on across {web["images"]} independent web photos. These are not phone-photo results.</div>', unsafe_allow_html=True)
 
 with comparison_tab:
     selected_row = comparison.loc[comparison.model == choice].iloc[0]

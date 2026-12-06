@@ -3,15 +3,15 @@ test_group_calibration_accepts_parent_ids_and_production_features (test_augmenta
 test_only_selected_parent_children_fit_scaler_and_portable_inference_needs_no_cache (test_augmentation_ood.AugmentationTests.test_only_selected_parent_children_fit_scaler_and_portable_inference_needs_no_cache) ... ok
 test_cutoff_is_the_training_only_99th_percentile (test_augmentation_ood.OodAndMaskTests.test_cutoff_is_the_training_only_99th_percentile) ... ok
 test_mask_warning_strict_boundaries (test_augmentation_ood.OodAndMaskTests.test_mask_warning_strict_boundaries) ... ok
-test_all_model_choices_render (test_dashboard.DashboardTests.test_all_model_choices_render) ... 2026-12-06 14:15:08.955 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_all_model_choices_render (test_dashboard.DashboardTests.test_all_model_choices_render) ... 2026-12-06 17:51:41.402 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_batch_upload_and_corrupt_image (test_dashboard.DashboardTests.test_batch_upload_and_corrupt_image) ... 2026-12-06 14:15:26.301 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_batch_upload_and_corrupt_image (test_dashboard.DashboardTests.test_batch_upload_and_corrupt_image) ... 2026-12-06 17:51:57.716 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_ood_warning_is_visible_for_a_flagged_upload (test_dashboard.DashboardTests.test_ood_warning_is_visible_for_a_flagged_upload) ... 2026-12-06 14:15:27.886 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_ood_warning_is_visible_for_a_flagged_upload (test_dashboard.DashboardTests.test_ood_warning_is_visible_for_a_flagged_upload) ... 2026-12-06 17:51:59.155 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_random_test_button_shows_true_class_and_retains_input (test_dashboard.DashboardTests.test_random_test_button_shows_true_class_and_retains_input) ... 2026-12-06 14:15:28.620 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_random_test_button_shows_true_class_and_retains_input (test_dashboard.DashboardTests.test_random_test_button_shows_true_class_and_retains_input) ... 2026-12-06 17:51:59.892 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_supported_fruits_gallery_has_every_saved_class (test_dashboard.DashboardTests.test_supported_fruits_gallery_has_every_saved_class) ... 2026-12-06 14:15:30.446 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_supported_fruits_gallery_has_every_saved_class (test_dashboard.DashboardTests.test_supported_fruits_gallery_has_every_saved_class) ... 2026-12-06 17:52:01.791 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
 test_changed_test_bytes_are_rejected (test_demo_data.TestImageTests.test_changed_test_bytes_are_rejected) ... ok
 test_portable_pool_has_two_exact_test_images_per_supported_class (test_demo_data.TestImageTests.test_portable_pool_has_two_exact_test_images_per_supported_class) ... ok
@@ -37,6 +37,6 @@ test_type_mapping_does_not_pretend_numbered_varieties_are_known (test_web_holdou
 test_web_holdout_cannot_supply_training_backgrounds (test_web_holdout.WebTypeTests.test_web_holdout_cannot_supply_training_backgrounds) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 25.410s
+Ran 32 tests in 24.364s
 
 OK

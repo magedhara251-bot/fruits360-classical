@@ -14,14 +14,100 @@
     "Original and processed previews; supported gallery search; web results"
   ],
   "test_image": {
-    "true_class": "Cactus fruit green 1",
-    "file": "r0_299_100.jpg"
+    "true_class": "Pear 10",
+    "file": "r0_195_100.jpg"
   },
   "cluster_marker": [
-    -0.12972263991832733,
-    -6.2675886154174805
+    12.686617851257324,
+    0.8337439894676208
   ],
+  "state_geometry": {
+    "empty_1366": {
+      "image": {
+        "x": 346.5,
+        "y": 345.46875,
+        "width": 440,
+        "height": 160
+      },
+      "prediction": {
+        "x": 865,
+        "y": 345.46875,
+        "width": 469,
+        "height": 160
+      },
+      "content": {
+        "x": 300,
+        "y": 0,
+        "width": 1066,
+        "height": 613.453125
+      }
+    },
+    "empty_1280": {
+      "image": {
+        "x": 332,
+        "y": 342.90625,
+        "width": 426,
+        "height": 160
+      },
+      "prediction": {
+        "x": 822,
+        "y": 342.90625,
+        "width": 426,
+        "height": 160
+      },
+      "content": {
+        "x": 300,
+        "y": 0,
+        "width": 980,
+        "height": 631.890625
+      }
+    },
+    "empty_1920": {
+      "image": {
+        "x": 615,
+        "y": 352.46875,
+        "width": 440,
+        "height": 160
+      },
+      "prediction": {
+        "x": 1142,
+        "y": 352.46875,
+        "width": 486,
+        "height": 160
+      },
+      "content": {
+        "x": 560,
+        "y": 0,
+        "width": 1100,
+        "height": 620.453125
+      }
+    },
+    "loaded_1366": {
+      "image": {
+        "x": 346.5,
+        "y": 345.46875,
+        "width": 440,
+        "height": 320
+      },
+      "prediction": {
+        "x": 865,
+        "y": 345.46875,
+        "width": 469,
+        "height": 320
+      },
+      "note": {
+        "x": 865,
+        "y": 679.859375,
+        "width": 469,
+        "height": 69.59375
+      }
+    }
+  },
   "screenshots": [
+    "empty_state_1366.png",
+    "empty_state_1280.png",
+    "empty_state_1920.png",
+    "loaded_state_1366.png",
     "prediction.png",
     "comparison.png",
     "clustering.png",
