@@ -1,10 +1,41 @@
 {
   "status": "passed",
+  "browser": "msedge",
   "javascript_errors": [],
   "checks": [
-    "Supported gallery search displays both Mango classes with real samples",
-    "Actual uploaded fixture displays original and segmented input side by side",
-    "Segmentation toggle and predictions complete"
+    "All three tabs render at 1366\u00d7768 and 1280\u00d7800 without horizontal overflow",
+    "Browser title, neutral copy and exact Arabic team names",
+    "Verified official Test image with its true class",
+    "Equal prediction columns and bounded rounded preview",
+    "Sorted table with every score maximum and timing minimum highlighted",
+    "Current image marker matches the frozen cluster PCA coordinates",
+    "Actual valid + corrupt batch upload; corrupt file isolated",
+    "Loading Test clears old uploads",
+    "Original and processed previews; supported gallery search; web results"
   ],
-  "fixture_note": "The preview is a software fixture derived from a Training sample, not a real phone holdout or a performance claim."
+  "test_image": {
+    "true_class": "Cactus fruit green 1",
+    "file": "r0_299_100.jpg"
+  },
+  "cluster_marker": [
+    -0.12972263991832733,
+    -6.2675886154174805
+  ],
+  "screenshots": [
+    "prediction.png",
+    "comparison.png",
+    "clustering.png",
+    "batch_upload.png",
+    "prediction_1280.png",
+    "model_comparison_1280.png",
+    "clustering_1280.png",
+    "segmented_upload.png",
+    "supported_fruits.png",
+    "web_photo_results.png",
+    "comparison_chart.png",
+    "clustering_plot.png",
+    "prediction_full.png",
+    "comparison_full.png",
+    "clustering_full.png"
+  ]
 }

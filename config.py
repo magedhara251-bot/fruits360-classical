@@ -11,6 +11,15 @@ ROOT = Path(__file__).resolve().parent
 ARTIFACTS = ROOT / "artifacts"
 NEW_IMAGES = ROOT / "data" / "new_labeled"
 PHONE_HOLDOUT = ROOT / "data" / "phone_holdout"
+PROJECT_NAME = "Fruit Recognition System"
+COURSE_NAME = "Pattern Recognition"
+TEAM_NAMES = [
+    "ساره ماجد اسحق",
+    "ساندي أشرف فاروق",
+    "ميرولا ميهاب ماهر",
+    "ساره أميل علي",
+    "حبيبة احمد طلعت",
+]
 
 
 def choose_classes(available: dict[str, int]) -> list[str]:

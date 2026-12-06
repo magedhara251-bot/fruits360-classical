@@ -1,4 +1,4 @@
-# FruitLab — Classical Pattern Recognition
+# Fruit Recognition System
 
 This Python course project uses 50 Fruits-360 classes, HSV histograms, HOG, downsampled RGB pixels, sklearn Pipelines and classical classifiers. It contains no neural networks, pretrained image encoders or transfer learning.
 
@@ -22,6 +22,10 @@ python -m streamlit run app.py
 Python **3.13.2** on Windows is the tested environment. Dependencies are pinned to match the saved sklearn/joblib models. On macOS/Linux, use `source .venv/bin/activate`. A GitHub source checkout without model files displays setup instructions rather than an inference error.
 
 Expand **Supported fruits (50)** in the sidebar for a real Training reference of every class. Search by name, press Enter, or download the exact names. Upload one image or a batch on the Prediction tab. The optional **Isolate fruit before prediction** switch shows original and processed inputs side by side. Prediction uploads do not become training data automatically.
+
+Press **Load a random Test image** in Prediction for a live demonstration with a known label. It replaces any previous upload, shows the true class alongside the prediction, and marks the same input in Clustering. The button samples available official Test files; a portable pool of **100 exact official Test JPEGs, two per supported class**, is included when the full dataset is unavailable. `data/test_samples/index.json` records the original Test paths, checksums and dataset attribution. Pool selection uses seed 42 and never uses model predictions. Demo labels never update or tune models.
+
+The header and browser tab use **Fruit Recognition System**. The course subtitle and exact Arabic team names are configured in `config.py`; `.streamlit/config.toml` defines the light theme, and `assets/styles.css` controls consistent spacing, cards and bounded previews. Prediction has equal columns, Model Comparison highlights column score maxima and timing minima, and Clustering highlights the current input using its frozen PCA coordinates. The interface is checked at **1366×768 and 1280×800**, with normal vertical scrolling for longer content.
 
 ## Dataset inspection and selected classes
 
@@ -188,7 +192,9 @@ The baseline raw `.npy` arrays are supplied. The larger source-linked augmentati
 | `ood.py`, `preprocess.py`, `inference.py` | Training-only cutoff, GrabCut and batch predictions |
 | `evaluate.py`, `score_phone.py`, `score_web.py` | Metrics, plots and independent evaluations |
 | `collect_web_photos.py` | Licensed candidate collection and exact frozen-cohort restoration |
-| `app.py`, `START_DASHBOARD.cmd` | Streamlit UI and Windows launcher |
+| `app.py`, `dashboard_ui.py`, `assets/styles.css`, `.streamlit/config.toml` | Dashboard layout, theme and charts |
+| `demo_data.py`, `data/test_samples/` | Read-only official Test demonstrations with verified labels |
+| `START_DASHBOARD.cmd` | Windows launcher |
 | `retrain.py`, `deploy_artifacts.py` | Fixed-setting retraining, backup and local deployment |
 | `REPORT_NOTES.md` | Oral discussion explanations and limitations |
 

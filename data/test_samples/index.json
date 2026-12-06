@@ -1,0 +1,612 @@
+{
+  "split": "official Test",
+  "role": "demonstration only; never training or tuning",
+  "selection": "2 per supported class; seed 42; independent of predictions",
+  "source": "https://www.kaggle.com/datasets/moltean/fruits",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "credit": "Fruits-360, Mihai Oltean",
+  "modifications": "None; exact original JPEG bytes",
+  "samples": [
+    {
+      "file": "000.jpg",
+      "label": "Apple 10",
+      "relative_path": "Test/Apple 10/r2_259_100.jpg",
+      "sha256": "c4aaa38835b1bca324ce34cb1ba49a52593a3d7f9b481d78ad74d013bb0fb5b1"
+    },
+    {
+      "file": "001.jpg",
+      "label": "Apple 10",
+      "relative_path": "Test/Apple 10/r0_267_100.jpg",
+      "sha256": "7b60774ad7794b2e8ec60f1b65c8da55dd8b709fe4557d02328ad8852548dc25"
+    },
+    {
+      "file": "002.jpg",
+      "label": "Apple 11",
+      "relative_path": "Test/Apple 11/r1_239_100.jpg",
+      "sha256": "a894a444e4703cc3729b1d4d2892c060609fc7d160db8dd58088768da2d47865"
+    },
+    {
+      "file": "003.jpg",
+      "label": "Apple 11",
+      "relative_path": "Test/Apple 11/r0_79_100.jpg",
+      "sha256": "29f47b160701699bcc7b72c640d1f419817ddc0aff887e6b93b38fb6f51049e8"
+    },
+    {
+      "file": "004.jpg",
+      "label": "Apple 12",
+      "relative_path": "Test/Apple 12/r0_63_100.jpg",
+      "sha256": "d6f817019a65307f4c8b37b2763d1c34756b8fac36a101f6aa53782f5d60be13"
+    },
+    {
+      "file": "005.jpg",
+      "label": "Apple 12",
+      "relative_path": "Test/Apple 12/r1_71_100.jpg",
+      "sha256": "275beb84aebfb6c2cc0dc8b9b2e74909fb189d006184ebec5d5aa0befa3e8d90"
+    },
+    {
+      "file": "006.jpg",
+      "label": "Apple 13",
+      "relative_path": "Test/Apple 13/r0_279_100.jpg",
+      "sha256": "b0a15ea4943ff2c178b1748b433bf3791fac165d7b5213b2483ee4867c55bd00"
+    },
+    {
+      "file": "007.jpg",
+      "label": "Apple 13",
+      "relative_path": "Test/Apple 13/r2_199_100.jpg",
+      "sha256": "070d64d39f880748f12d8d8bb103015fa6b2609bd391d7fb50b67ccfd0195062"
+    },
+    {
+      "file": "008.jpg",
+      "label": "Apple Golden 3",
+      "relative_path": "Test/Apple Golden 3/r_51_100.jpg",
+      "sha256": "59b0f659027ec1410de7bdce52387a83a30313568ab52dab72c6124422f13c2e"
+    },
+    {
+      "file": "009.jpg",
+      "label": "Apple Golden 3",
+      "relative_path": "Test/Apple Golden 3/r_54_100.jpg",
+      "sha256": "721ab1730f091fe7ee101f3307f52b3bc9af6c59cfb78c1de354237e88e579a9"
+    },
+    {
+      "file": "010.jpg",
+      "label": "Apple Granny Smith 1",
+      "relative_path": "Test/Apple Granny Smith 1/r_78_100.jpg",
+      "sha256": "4061ea2407cf3085896286a4366903dadeb85bdb218228d779ea9142fd5c63b8"
+    },
+    {
+      "file": "011.jpg",
+      "label": "Apple Granny Smith 1",
+      "relative_path": "Test/Apple Granny Smith 1/r_58_100.jpg",
+      "sha256": "b521f71058e2a04c38eebd31b46ce07cd3de6e6d269a4200d8efb4247e3a01ae"
+    },
+    {
+      "file": "012.jpg",
+      "label": "Apple Pink Lady 1",
+      "relative_path": "Test/Apple Pink Lady 1/286_100.jpg",
+      "sha256": "b33bd08d58e909ea12e4a35839c9b307cf70d901109bfae5125cde0ad8322cf8"
+    },
+    {
+      "file": "013.jpg",
+      "label": "Apple Pink Lady 1",
+      "relative_path": "Test/Apple Pink Lady 1/r_267_100.jpg",
+      "sha256": "3aa4c9eb73cc4acaea7879e7270b1621e1a6d0067024bed34f98681897ba23d8"
+    },
+    {
+      "file": "014.jpg",
+      "label": "Avocado 2",
+      "relative_path": "Test/Avocado 2/r_73_100.jpg",
+      "sha256": "a67c66bc0d9845287b983e1ab4ce7d86a6da4ea06fe1e7c2bb210699678620c5"
+    },
+    {
+      "file": "015.jpg",
+      "label": "Avocado 2",
+      "relative_path": "Test/Avocado 2/r_109_100.jpg",
+      "sha256": "03d0096334f4511cd15a2c0f80c9f49aa824bb442d457487bbe5e81042b2b711"
+    },
+    {
+      "file": "016.jpg",
+      "label": "Cactus fruit 1",
+      "relative_path": "Test/Cactus fruit 1/r_106_100.jpg",
+      "sha256": "89f0680f6560a238321902eda9e964ee511ad7df818f1f632b64425e13ac41ed"
+    },
+    {
+      "file": "017.jpg",
+      "label": "Cactus fruit 1",
+      "relative_path": "Test/Cactus fruit 1/r_294_100.jpg",
+      "sha256": "284908922c24c0269a19181ba0128d965f9ee0d0b58e0c792e1cb792deb77ef7"
+    },
+    {
+      "file": "018.jpg",
+      "label": "Cactus fruit green 1",
+      "relative_path": "Test/Cactus fruit green 1/r2_259_100.jpg",
+      "sha256": "eb7eb2049c974e31c90cd3e915319436edc05b07e7e903d537daef37bb88e607"
+    },
+    {
+      "file": "019.jpg",
+      "label": "Cactus fruit green 1",
+      "relative_path": "Test/Cactus fruit green 1/r0_267_100.jpg",
+      "sha256": "3e732f67186fbc6c86572dac6b8e733bf7a53323b37eee851768c533ec992a32"
+    },
+    {
+      "file": "020.jpg",
+      "label": "Cherry 1",
+      "relative_path": "Test/Cherry 1/r_78_100.jpg",
+      "sha256": "be4e7e1e3a70912ffda9d3a87912bc5cdeebe161a395af71d684247998820c3b"
+    },
+    {
+      "file": "021.jpg",
+      "label": "Cherry 1",
+      "relative_path": "Test/Cherry 1/r_58_100.jpg",
+      "sha256": "cc926d72106074d0abb139770a6cfce9c66b19aba01863e3a28554ed567ba812"
+    },
+    {
+      "file": "022.jpg",
+      "label": "Cherry 2",
+      "relative_path": "Test/Cherry 2/80_100.jpg",
+      "sha256": "9ca2e360f1982ed45d55796b3877a101f3bafdc04a7c4bd5164e5950a2de2d1b"
+    },
+    {
+      "file": "023.jpg",
+      "label": "Cherry 2",
+      "relative_path": "Test/Cherry 2/23_100.jpg",
+      "sha256": "950880ecf562936df115ccefc5dd4e87574a87ee90141e2130f1a25d685af6c8"
+    },
+    {
+      "file": "024.jpg",
+      "label": "Cherry 3",
+      "relative_path": "Test/Cherry 3/r2_259_100.jpg",
+      "sha256": "34b2ca5ff493c64680687ff2f1a5a22138513d299427f0fa6d507e1d7d01b94f"
+    },
+    {
+      "file": "025.jpg",
+      "label": "Cherry 3",
+      "relative_path": "Test/Cherry 3/r0_267_100.jpg",
+      "sha256": "7f156768bdea82cd4b2b6f809a010b727929c0c30b600f9c2b4f555879253eee"
+    },
+    {
+      "file": "026.jpg",
+      "label": "Cherry 4",
+      "relative_path": "Test/Cherry 4/r2_259_100.jpg",
+      "sha256": "81ef0673b02cb5897c3d099c6de6899127b35cd4b37f07be691cb6be31305500"
+    },
+    {
+      "file": "027.jpg",
+      "label": "Cherry 4",
+      "relative_path": "Test/Cherry 4/r0_267_100.jpg",
+      "sha256": "94003041b720ebc056c85f3099b6ceb307b803239da13a05f9b5832d07959da0"
+    },
+    {
+      "file": "028.jpg",
+      "label": "Fig 1",
+      "relative_path": "Test/Fig 1/210_100.jpg",
+      "sha256": "a458014fa6435e6d33336c0711c0618a19455a38d463c4042e750613f6a957d3"
+    },
+    {
+      "file": "029.jpg",
+      "label": "Fig 1",
+      "relative_path": "Test/Fig 1/r2_151_100.jpg",
+      "sha256": "80c95af378d1941b9a0d113502f30e1cbef4a2a0ded7807ab4ad0970e8d6c945"
+    },
+    {
+      "file": "030.jpg",
+      "label": "Grape Pink 1",
+      "relative_path": "Test/Grape Pink 1/r_78_100.jpg",
+      "sha256": "b1d6a1c9521b85e61c2dcae44854e7ca2e984ab8b800f57a51663fd72c24b932"
+    },
+    {
+      "file": "031.jpg",
+      "label": "Grape Pink 1",
+      "relative_path": "Test/Grape Pink 1/r_58_100.jpg",
+      "sha256": "1cdf73c925bc9db9aaccf95e36e24ba8c9ac578032f45fe10386c780f1f94d7f"
+    },
+    {
+      "file": "032.jpg",
+      "label": "Grape White 1",
+      "relative_path": "Test/Grape White 1/r_96_100.jpg",
+      "sha256": "daf26a9e4950a009d9c338bc1a8025f71d669b6a002cb9603cd2c81c8963fb3c"
+    },
+    {
+      "file": "033.jpg",
+      "label": "Grape White 1",
+      "relative_path": "Test/Grape White 1/r_134_100.jpg",
+      "sha256": "7dfd5191eda3f7752dfb787050ac6a8c2fec7b84ab978c1ded9aec4646c87800"
+    },
+    {
+      "file": "034.jpg",
+      "label": "Grape White 3",
+      "relative_path": "Test/Grape White 3/r_161_100.jpg",
+      "sha256": "5dd127e40c375003caf35a13370a15fbe6dbd9322335d2bc1eb6efd9348f1ddc"
+    },
+    {
+      "file": "035.jpg",
+      "label": "Grape White 3",
+      "relative_path": "Test/Grape White 3/r_128_100.jpg",
+      "sha256": "c13c389c1cce605d5f7361613fc873fa5867288b38e8f135f72ca3acc55c8bf3"
+    },
+    {
+      "file": "036.jpg",
+      "label": "Huckleberry 1",
+      "relative_path": "Test/Huckleberry 1/r_49_100.jpg",
+      "sha256": "425f6a78e38dccab881fc8939f0f3b426e17dac7c427b32b099d8fefa762655a"
+    },
+    {
+      "file": "037.jpg",
+      "label": "Huckleberry 1",
+      "relative_path": "Test/Huckleberry 1/r_218_100.jpg",
+      "sha256": "3dcd3b5a20b42d6da4b5a74eaaa8c7b71825136045fe8f96933abc81366d31a7"
+    },
+    {
+      "file": "038.jpg",
+      "label": "Kiwi 2",
+      "relative_path": "Test/Kiwi 2/r2_255_100.jpg",
+      "sha256": "aed532d87ced2b833b2ec11b0fb9959a4aa67fcd1c128b0808b21b4bda95ebb5"
+    },
+    {
+      "file": "039.jpg",
+      "label": "Kiwi 2",
+      "relative_path": "Test/Kiwi 2/r0_267_100.jpg",
+      "sha256": "04d155a01034e0889e36e9e9fa57895de70a3aef691398bdd0ae3fcbeaecdf79"
+    },
+    {
+      "file": "040.jpg",
+      "label": "Kohlrabi 1",
+      "relative_path": "Test/Kohlrabi 1/r_273_100.jpg",
+      "sha256": "c637215c15e169822eca6a28750dde2834a2ea006e89320eacc028c9392fba91"
+    },
+    {
+      "file": "041.jpg",
+      "label": "Kohlrabi 1",
+      "relative_path": "Test/Kohlrabi 1/208_100.jpg",
+      "sha256": "1fa213cf7b8e79ba2f7a22e56948b2507372bd8d6179f779c6d7a14f8a3ea658"
+    },
+    {
+      "file": "042.jpg",
+      "label": "Mango 1",
+      "relative_path": "Test/Mango 1/r_210_100.jpg",
+      "sha256": "cbaad2a8325136cba34a3ad5926ea5deaa326822f5c1c3b6b401369d98dcbd10"
+    },
+    {
+      "file": "043.jpg",
+      "label": "Mango 1",
+      "relative_path": "Test/Mango 1/r_246_100.jpg",
+      "sha256": "a09a59733d97002645d1458dd590711e96c33b91e11604b0b9b3cbcdae93511b"
+    },
+    {
+      "file": "044.jpg",
+      "label": "Mango Red 1",
+      "relative_path": "Test/Mango Red 1/r_206_100.jpg",
+      "sha256": "81b19a6e4ae4ae1f418a03107e5acbfcd94db63e82c0b1958dce11239c33c0fe"
+    },
+    {
+      "file": "045.jpg",
+      "label": "Mango Red 1",
+      "relative_path": "Test/Mango Red 1/123_100.jpg",
+      "sha256": "f5ca6f99d129cce02524821225c1e04de603ff7640943b24a3514d9430d35225"
+    },
+    {
+      "file": "046.jpg",
+      "label": "Nut Forest 1",
+      "relative_path": "Test/Nut Forest 1/378_100.jpg",
+      "sha256": "c1576070d485334d978eb850072f2c61b1005d38af61603de7c0093fcbf30f4c"
+    },
+    {
+      "file": "047.jpg",
+      "label": "Nut Forest 1",
+      "relative_path": "Test/Nut Forest 1/r2_122_100.jpg",
+      "sha256": "4f108627331dd922418dff47da5147934d7c7c8f31adeec3b7ce66d5b748d59c"
+    },
+    {
+      "file": "048.jpg",
+      "label": "Orange 2",
+      "relative_path": "Test/Orange 2/r2_259_100.jpg",
+      "sha256": "4a0050cb2bb99014c3a61ef1f38ef3ac345be7d601621e1f9560e2758be2b809"
+    },
+    {
+      "file": "049.jpg",
+      "label": "Orange 2",
+      "relative_path": "Test/Orange 2/r0_267_100.jpg",
+      "sha256": "7004bbb951b1f615037cf0bf339f40d0d9a5eb62b3067ffa0e345b202dccbde8"
+    },
+    {
+      "file": "050.jpg",
+      "label": "Peach 1",
+      "relative_path": "Test/Peach 1/r_78_100.jpg",
+      "sha256": "ce623347ded825aba5946f3fe64922234832cac39dfa34714c30c38a0830c3de"
+    },
+    {
+      "file": "051.jpg",
+      "label": "Peach 1",
+      "relative_path": "Test/Peach 1/r_58_100.jpg",
+      "sha256": "9ed3c038ed55f3ad316c80baf11fc285a9b04169c246a93220184bd84c7b0093"
+    },
+    {
+      "file": "052.jpg",
+      "label": "Peach 2",
+      "relative_path": "Test/Peach 2/117_100.jpg",
+      "sha256": "dbcd07040c4cdba89a5dfd1709cdb0882bd6c8cdc6f564ce8b861bff948e4ddb"
+    },
+    {
+      "file": "053.jpg",
+      "label": "Peach 2",
+      "relative_path": "Test/Peach 2/79_100.jpg",
+      "sha256": "adf13579a647f07a1fd9626652a7b629e8de8d69e37da2163e0a153dd524fd63"
+    },
+    {
+      "file": "054.jpg",
+      "label": "Peach 3",
+      "relative_path": "Test/Peach 3/r2_119_100.jpg",
+      "sha256": "e69fcc22072f5b2226927f65d64c2ff27a369e3efd1ea4c2d228472527157913"
+    },
+    {
+      "file": "055.jpg",
+      "label": "Peach 3",
+      "relative_path": "Test/Peach 3/r2_7_100.jpg",
+      "sha256": "3fe91432d980319dca89a23eb3d8fbdeab90894e68795dd27c183c13c95fe14f"
+    },
+    {
+      "file": "056.jpg",
+      "label": "Peanut shell 3x 1",
+      "relative_path": "Test/Peanut shell 3x 1/r1_15_100.jpg",
+      "sha256": "fc106d6caa8731ee19ba0da7f1dc542614e36945c1c99d5d61da50d903eb65e7"
+    },
+    {
+      "file": "057.jpg",
+      "label": "Peanut shell 3x 1",
+      "relative_path": "Test/Peanut shell 3x 1/r1_115_100.jpg",
+      "sha256": "3b8f9889e025dc70167a5d0a5644bb2de044845bcc12d485f3ba2ffcb1214906"
+    },
+    {
+      "file": "058.jpg",
+      "label": "Pear 1",
+      "relative_path": "Test/Pear 1/r_78_100.jpg",
+      "sha256": "28412ff6c29cf7cd76dfa435579557f137ed488b2cd68737b4407442922594d4"
+    },
+    {
+      "file": "059.jpg",
+      "label": "Pear 1",
+      "relative_path": "Test/Pear 1/r_58_100.jpg",
+      "sha256": "0c44a14598dd6a4f69d084423943bdb25a1ee7c7e645a6bbedf34453a8cabace"
+    },
+    {
+      "file": "060.jpg",
+      "label": "Pear 10",
+      "relative_path": "Test/Pear 10/r2_259_100.jpg",
+      "sha256": "8a49735e1b300a84d1215047e9a2a6cda5fc53e566d3b6c2d8fb0c07efffbe30"
+    },
+    {
+      "file": "061.jpg",
+      "label": "Pear 10",
+      "relative_path": "Test/Pear 10/r0_267_100.jpg",
+      "sha256": "bfdc431e9ae560dcf0585738a5dc86678243a49dddbbc3452fd3c7b67f7b016e"
+    },
+    {
+      "file": "062.jpg",
+      "label": "Pear 11",
+      "relative_path": "Test/Pear 11/r2_259_100.jpg",
+      "sha256": "f7038819dfb9fa184467e633202abeaf912817613550a3a12d982f1eb8359c58"
+    },
+    {
+      "file": "063.jpg",
+      "label": "Pear 11",
+      "relative_path": "Test/Pear 11/r0_267_100.jpg",
+      "sha256": "6610339bd0d781b8921f8fc2d4d8ec52c56fac1b62a5658e77d6a212de0c98a7"
+    },
+    {
+      "file": "064.jpg",
+      "label": "Pear 12",
+      "relative_path": "Test/Pear 12/r1_75_100.jpg",
+      "sha256": "5966fcd90a1f02502d71fdbbad5d4488f726912ae15d3a351dfa128fe1ffd4fd"
+    },
+    {
+      "file": "065.jpg",
+      "label": "Pear 12",
+      "relative_path": "Test/Pear 12/r0_279_100.jpg",
+      "sha256": "27a7aa56bc9eefa99394b2f869001ade09edaa9a1f33345aab831a90512c5506"
+    },
+    {
+      "file": "066.jpg",
+      "label": "Pear 9",
+      "relative_path": "Test/Pear 9/r3_231_100.jpg",
+      "sha256": "7f3387c7cdabc21deaeabdda2f8d275163741bbcdf17d4dd45aec82e062a454a"
+    },
+    {
+      "file": "067.jpg",
+      "label": "Pear 9",
+      "relative_path": "Test/Pear 9/r0_39_100.jpg",
+      "sha256": "35902b7a609d90f79b5a598a12bb230fb487a0e37b2835dba62a35ad38c2ea9b"
+    },
+    {
+      "file": "068.jpg",
+      "label": "Pear Forelle 1",
+      "relative_path": "Test/Pear Forelle 1/225_100.jpg",
+      "sha256": "ef6549130a1cce73002a0365222fcfd4402a7bb9fb14b5c6497cace4d25ac94c"
+    },
+    {
+      "file": "069.jpg",
+      "label": "Pear Forelle 1",
+      "relative_path": "Test/Pear Forelle 1/r2_177_100.jpg",
+      "sha256": "780f7657931d52b38ddb4f6ffa03e015da56ab70f440d2fbdec92d731b3973fa"
+    },
+    {
+      "file": "070.jpg",
+      "label": "Pear Kaiser 1",
+      "relative_path": "Test/Pear Kaiser 1/137_100.jpg",
+      "sha256": "d67fd9500800b5c94897313c5e177c4948080dc8888b6fb9b13ee9586142bda6"
+    },
+    {
+      "file": "071.jpg",
+      "label": "Pear Kaiser 1",
+      "relative_path": "Test/Pear Kaiser 1/r_16_100.jpg",
+      "sha256": "284ed2276e328f03176800b111bf547d527c6296ad27f68b4c854065cb8eb8a4"
+    },
+    {
+      "file": "072.jpg",
+      "label": "Pepper 1",
+      "relative_path": "Test/Pepper 1/r2_255_100.jpg",
+      "sha256": "f3f0d572a685006a7c4c590b285695ddce1aee102b64b7e5895c1f4afcdc1c83"
+    },
+    {
+      "file": "073.jpg",
+      "label": "Pepper 1",
+      "relative_path": "Test/Pepper 1/r0_267_100.jpg",
+      "sha256": "4650559e2b0d85e0e0078a60ed540144ae42a59814149d7937769d31bbaa4b02"
+    },
+    {
+      "file": "074.jpg",
+      "label": "Pepper Red 4",
+      "relative_path": "Test/Pepper Red 4/r2_199_100.jpg",
+      "sha256": "c71ddd5ed8c548ca8045ac7ee03d8a007872ead60411ef9efd45d3732ca52fd8"
+    },
+    {
+      "file": "075.jpg",
+      "label": "Pepper Red 4",
+      "relative_path": "Test/Pepper Red 4/r1_183_100.jpg",
+      "sha256": "0cf419ea244bf58d9f7a4b94e41242d550c20694395e3cedf8fd06ae1615f1d5"
+    },
+    {
+      "file": "076.jpg",
+      "label": "Physalis with husk 3",
+      "relative_path": "Test/Physalis with husk 3/r0_99_100.jpg",
+      "sha256": "b52bde1b19025b20c495eeedc2f5854065b8bfee1897d0f093a472f31fd78d41"
+    },
+    {
+      "file": "077.jpg",
+      "label": "Physalis with husk 3",
+      "relative_path": "Test/Physalis with husk 3/r0_27_100.jpg",
+      "sha256": "6c04ca898a42917fd22307af6292866d07a30abfc1d22897e3f20ac788ac441d"
+    },
+    {
+      "file": "078.jpg",
+      "label": "Pineapple 1",
+      "relative_path": "Test/Pineapple 1/r_108_100.jpg",
+      "sha256": "8a04a7b121f2e6d4abace807d1191a4f6b5c77f501988b96f73599fbc034f071"
+    },
+    {
+      "file": "079.jpg",
+      "label": "Pineapple 1",
+      "relative_path": "Test/Pineapple 1/r_209_100.jpg",
+      "sha256": "8859edfaa7fde5140eb1fdc09df029bb156df34fc58ca49acf88e37e3756251f"
+    },
+    {
+      "file": "080.jpg",
+      "label": "Plum 2",
+      "relative_path": "Test/Plum 2/r_224_100.jpg",
+      "sha256": "4e4d232060fde209f9061c9850a6afa85cf9ec3b57179ed822f47507bf1fdeb7"
+    },
+    {
+      "file": "081.jpg",
+      "label": "Plum 2",
+      "relative_path": "Test/Plum 2/82_100.jpg",
+      "sha256": "6d15ce4bf8741dd078c83fb9beda2a61bfca0bf6b14382bc2d86c0016c01dff2"
+    },
+    {
+      "file": "082.jpg",
+      "label": "Pomegranate 1",
+      "relative_path": "Test/Pomegranate 1/r_286_100.jpg",
+      "sha256": "3e723957b6785ad5deb585a5d6cf83161ae3572d5f83b897f1383297371d16c2"
+    },
+    {
+      "file": "083.jpg",
+      "label": "Pomegranate 1",
+      "relative_path": "Test/Pomegranate 1/r_266_100.jpg",
+      "sha256": "61c6927b1f47171273844312834cd86af6d524989dc8cc373b9684fbde9b9366"
+    },
+    {
+      "file": "084.jpg",
+      "label": "Strawberry 1",
+      "relative_path": "Test/Strawberry 1/r_78_100.jpg",
+      "sha256": "b5b8a5784999fbcb70351732e3263ad91f54ec9dca1eac9abad402633f637e58"
+    },
+    {
+      "file": "085.jpg",
+      "label": "Strawberry 1",
+      "relative_path": "Test/Strawberry 1/r_58_100.jpg",
+      "sha256": "787fd623377ade376dd09019b436834ae8d8ea18ddcb0fb3d3ad294752afaf98"
+    },
+    {
+      "file": "086.jpg",
+      "label": "Strawberry 3",
+      "relative_path": "Test/Strawberry 3/r0_39_100.jpg",
+      "sha256": "9c1f106a3b638d8a81670101a183f3b82ef42bd40264f7cd98913e98acd862da"
+    },
+    {
+      "file": "087.jpg",
+      "label": "Strawberry 3",
+      "relative_path": "Test/Strawberry 3/r1_271_100.jpg",
+      "sha256": "df37e8967dfe6bb33c92d4634d8e02883a5c9ba87e20f3a25c581c603ccaa668"
+    },
+    {
+      "file": "088.jpg",
+      "label": "Tomato 1",
+      "relative_path": "Test/Tomato 1/61_100.jpg",
+      "sha256": "0fc5a0e7f68b9772d1c66ea88651d63c3b826fd7935a4ec41f1f874f06dfe4ec"
+    },
+    {
+      "file": "089.jpg",
+      "label": "Tomato 1",
+      "relative_path": "Test/Tomato 1/27_100.jpg",
+      "sha256": "a19eedc27f2a104b2d89e7d64af0273d64f1d5e6190e28ff1ad54fb88a1e355c"
+    },
+    {
+      "file": "090.jpg",
+      "label": "Tomato 10",
+      "relative_path": "Test/Tomato 10/r2_255_100.jpg",
+      "sha256": "77752f6449ac8a96c2d22287665dece45eb0287ce7f409c4c1a415ce125f8356"
+    },
+    {
+      "file": "091.jpg",
+      "label": "Tomato 10",
+      "relative_path": "Test/Tomato 10/r0_267_100.jpg",
+      "sha256": "234fde3491c225be641c63cf21433d96fa059bd6732e8ecf612c59f44b05df12"
+    },
+    {
+      "file": "092.jpg",
+      "label": "Tomato 11",
+      "relative_path": "Test/Tomato 11/r_286_100.jpg",
+      "sha256": "4cebbdc35f220893bd7cd74ca7edd917c9b512efba16e5b006175cac1e3815f2"
+    },
+    {
+      "file": "093.jpg",
+      "label": "Tomato 11",
+      "relative_path": "Test/Tomato 11/200_100.jpg",
+      "sha256": "9ecba5b3d6f50591859242faa710bbf4ca9d5ef3a1a84f8e7b0246f385c6575b"
+    },
+    {
+      "file": "094.jpg",
+      "label": "Tomato 2",
+      "relative_path": "Test/Tomato 2/109_100.jpg",
+      "sha256": "ae2cc3ceb499fdf9b0873f8177cd151858bd01a9568a4f9fb8ce8484666ee6fe"
+    },
+    {
+      "file": "095.jpg",
+      "label": "Tomato 2",
+      "relative_path": "Test/Tomato 2/r2_167_100.jpg",
+      "sha256": "97209d00a67c0ff00205c8558d936587ffaf78fdad98456217fc543eb5532f61"
+    },
+    {
+      "file": "096.jpg",
+      "label": "Tomato 9",
+      "relative_path": "Test/Tomato 9/r0_99_100.jpg",
+      "sha256": "02bd78134ad758764888784acba195f6b6eff3b69f4ffd68482d10daa32e6256"
+    },
+    {
+      "file": "097.jpg",
+      "label": "Tomato 9",
+      "relative_path": "Test/Tomato 9/r0_27_100.jpg",
+      "sha256": "02b809b9c712cb34d3844118d14a148076bc798ca3eabb896f1b21385cef4ab3"
+    },
+    {
+      "file": "098.jpg",
+      "label": "Tomato Yellow 1",
+      "relative_path": "Test/Tomato Yellow 1/r_163_100.jpg",
+      "sha256": "c038082399c03a1a2e3f5ee9cc0346c7e62237ffab9b220f65ce0a6a7291e67f"
+    },
+    {
+      "file": "099.jpg",
+      "label": "Tomato Yellow 1",
+      "relative_path": "Test/Tomato Yellow 1/r_165_100.jpg",
+      "sha256": "9d1c29bd3a765a0ccfb4d57d12c87a41783fe7ded27c239c80febee6a869ef33"
+    }
+  ]
+}

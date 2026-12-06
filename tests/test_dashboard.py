@@ -16,6 +16,19 @@ from config import ARTIFACTS, ROOT
 
 @unittest.skipUnless((ARTIFACTS / "best_model.joblib").exists(), "Run train.py first")
 class DashboardTests(unittest.TestCase):
+    def test_random_test_button_shows_true_class_and_retains_input(self):
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+        next(button for button in app.button if button.label == "Load a random Test image").click().run()
+        self.assertEqual(len(app.exception), 0, [e.message for e in app.exception])
+        sample = app.session_state["test_image"]
+        self.assertTrue(sample["relative_path"].startswith("Test/"))
+        self.assertTrue(any(f"True class: <strong>{sample['label']}</strong>" in item.value for item in app.markdown))
+        app.sidebar.selectbox[0].select("Gaussian NB").run()
+        self.assertEqual(len(app.exception), 0, [e.message for e in app.exception])
+        self.assertEqual(app.session_state["test_image"]["relative_path"], sample["relative_path"])
+        next(button for button in app.button if button.label == "Load a random Test image").click().run()
+        self.assertNotEqual(app.session_state["test_image"]["relative_path"], sample["relative_path"])
+
     def test_all_model_choices_render(self):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
         self.assertEqual(len(app.exception), 0, [e.message for e in app.exception])

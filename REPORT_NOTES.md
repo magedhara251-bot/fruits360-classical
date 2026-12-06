@@ -1,5 +1,7 @@
 # Oral discussion notes
 
+**Dashboard demonstration.** “Load a random Test image” reads an official Test file and its saved true class without training. The package includes 100 checksum-verified official Test originals for portable use. Their selection ignores predictions. Choosing an upload replaces the demo; choosing a demo clears uploads. The clustering diamond uses the current processed image in the already fitted K-means PCA space, never a new PCA fit. The interface preserves the team's Arabic names and is checked at two laptop widths.
+
 1. **The honest conclusion.** I implemented the requested classical pipeline, training augmentation and warning rules. The augmented KNN has 0.8927 studio validation macro F1, but only 3/40 correct types on the independent web set, with or without GrabCut. The project demonstrates a remaining domain-generalization failure; I cannot claim it reliably recognizes real photos.
 
 2. **Inspect the real download.** The initial author repository had 279 folders. The requested Kaggle 100×100 snapshot had 278 classes, 149,465 Training images and 49,785 Test images. I saved its actual inventory instead of using a historical remembered count. My selected 50-class folders have 29,126 Training and 9,702 Test files.
